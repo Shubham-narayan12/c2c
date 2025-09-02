@@ -10,10 +10,11 @@ const Footer = () => {
           {/* Company Info */}
           <div>
             <div className="flex items-center space-x-2 mb-4">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">C2C</span>
-              </div>
-              <span className="text-xl font-bold">Connect 2 College</span>
+              <img 
+                src="/connect2collegelogo.webp" 
+                alt="Connect 2 College Logo" 
+                className="h-12 w-auto" 
+              />
             </div>
             <p className="text-gray-400 mb-6 leading-relaxed">
               Your trusted partner in higher education. We help students find the perfect college match and achieve their academic dreams.

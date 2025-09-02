@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { Search, ChevronDown, Menu, X, User, LogIn } from 'lucide-react'
+import { Search, ChevronDown, ChevronRight, Menu, X, LogIn } from 'lucide-react'
 
 const navigationItems = [
   {
@@ -37,9 +37,59 @@ const Header = () => {
   const [activeDropdown, setActiveDropdown] = useState(null)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
+  const dropdownRefs = useRef([])
+  
+  // Initialize refs for each dropdown
+  useEffect(() => {
+    dropdownRefs.current = Array(navigationItems.length)
+      .fill()
+      .map((_, i) => dropdownRefs.current[i] || React.createRef())
+  }, [])
+
+  // Only use click outside handler for mobile view
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (window.innerWidth < 768 && activeDropdown !== null) { // Only for mobile
+        const activeRef = dropdownRefs.current[activeDropdown]
+        if (activeRef && activeRef.current && !activeRef.current.contains(event.target)) {
+          setActiveDropdown(null)
+        }
+      }
+    }
+    
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [activeDropdown])
+
+  // Store timeout reference to clear it if needed
+  const timeoutRef = useRef(null);
+  
+  const handleMouseEnter = (index) => {
+    if (window.innerWidth >= 768) { // Only for desktop
+      // Clear any existing timeout to prevent dropdown from closing
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
+      }
+      setActiveDropdown(index)
+    }
+  }
+  
+  const handleMouseLeave = () => {
+    if (window.innerWidth >= 768) { // Only for desktop
+      // Set a timeout before closing the dropdown
+      timeoutRef.current = setTimeout(() => {
+        setActiveDropdown(null)
+      }, 100) // No delay before closing - reverted to immediate
+    }
+  }
 
   const handleDropdownToggle = (index) => {
-    setActiveDropdown(activeDropdown === index ? null : index)
+    // For mobile view only
+    if (window.innerWidth < 768) {
+      setActiveDropdown(activeDropdown === index ? null : index)
+    }
   }
 
   const handleSearch = (e) => {
@@ -48,7 +98,7 @@ const Header = () => {
   }
 
   return (
-    <header className="bg-white shadow-md sticky top-0 z-50">
+    <header className="bg-white shadow-md z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -76,13 +126,13 @@ const Header = () => {
 
           {/* Auth Buttons - Desktop */}
           <div className="hidden md:flex items-center space-x-4">
-            <button className="flex items-center space-x-2 text-gray-700 hover:text-primary transition-colors">
+            <Link to="/login" className="flex items-center space-x-2 text-gray-700 hover:text-primary transition-colors">
               <LogIn className="w-4 h-4" />
               <span>Login</span>
-            </button>
-            <button className="btn-primary">
+            </Link>
+            <Link to="/signup" className="btn-primary">
               Sign Up
-            </button>
+            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -99,23 +149,37 @@ const Header = () => {
           <div className="flex items-center justify-between py-4">
             <div className="flex items-center space-x-8">
               {navigationItems.map((item, index) => (
-                <div key={index} className="relative">
+                <div 
+                  key={index} 
+                  className="relative" 
+                  ref={el => dropdownRefs.current[index] = el}
+                  onMouseEnter={() => handleMouseEnter(index)}
+                  onMouseLeave={handleMouseLeave}
+                >
                   <button
                     onClick={() => handleDropdownToggle(index)}
-                    className="flex items-center space-x-1 text-gray-700 hover:text-primary transition-colors py-2 font-medium"
+                    className={`flex items-center space-x-1 text-gray-700 hover:text-primary transition-colors py-2 font-medium ${activeDropdown === index ? 'text-primary' : ''}`}
+                    aria-expanded={activeDropdown === index}
                   >
                     <span>{item.title}</span>
-                    <ChevronDown className="w-4 h-4" />
+                    <ChevronDown 
+                      className={`w-5 h-5 transition-transform duration-200 ${activeDropdown === index ? 'rotate-180 text-primary' : ''}`} 
+                    />
                   </button>
                   
-                  <div className={`dropdown-menu ${activeDropdown === index ? 'active' : ''}`}>
+                  <div 
+                    className={`absolute left-0 mt-1 w-56 bg-white border border-gray-200 rounded-lg shadow-lg transition-all duration-200 ease-out z-50 ${
+                      activeDropdown === index 
+                        ? 'opacity-100 visible translate-y-0' 
+                        : 'opacity-0 invisible translate-y-2 pointer-events-none'
+                    }`}
+                  >
                     <div className="py-2">
                       {item.items.map((subItem, subIndex) => (
                         <Link
                           key={subIndex}
                           to={`/colleges/${item.title.toLowerCase()}`}
-                          className="block px-4 py-2 text-gray-700 hover:bg-primary hover:text-white transition-colors"
-                          onClick={() => setActiveDropdown(null)}
+                          className="block px-4 py-2 text-gray-700 hover:bg-primary hover:text-white transition-colors rounded-md mx-1"
                         >
                           {subItem}
                         </Link>
@@ -156,10 +220,12 @@ const Header = () => {
                 <div key={index}>
                   <button
                     onClick={() => handleDropdownToggle(index)}
-                    className="flex items-center justify-between w-full px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg"
+                    className={`flex items-center justify-between w-full px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg ${activeDropdown === index ? 'bg-gray-100' : ''}`}
                   >
                     <span className="font-medium">{item.title}</span>
-                    <ChevronDown className="w-4 h-4" />
+                    <ChevronDown 
+                      className={`w-5 h-5 transition-transform duration-200 ${activeDropdown === index ? 'rotate-180 text-primary' : ''}`} 
+                    />
                   </button>
                   
                   {activeDropdown === index && (
@@ -193,13 +259,13 @@ const Header = () => {
 
             {/* Mobile Auth Buttons */}
             <div className="mt-4 pt-4 border-t border-gray-200 space-y-2">
-              <button className="flex items-center space-x-2 w-full px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+              <Link to="/login" className="flex items-center space-x-2 w-full px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
                 <LogIn className="w-4 h-4" />
                 <span>Login</span>
-              </button>
-              <button className="btn-primary w-full">
+              </Link>
+              <Link to="/signup" className="btn-primary w-full block text-center">
                 Sign Up
-              </button>
+              </Link>
             </div>
           </div>
         )}
