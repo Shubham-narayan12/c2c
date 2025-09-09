@@ -1,17 +1,30 @@
-import React, { useState } from 'react'
-import { useParams } from 'react-router-dom'
+import React, { useState, useEffect, useMemo } from 'react'
+import { useParams, Link, useLocation } from 'react-router-dom'
 import { Search, Filter, MapPin, Star, Users, TrendingUp } from 'lucide-react'
+// Import the management colleges data for testing
+import managementCollegesData from '../data/managementColleges.json'
 
 const CollegesPage = () => {
-  const { stream } = useParams()
+  const { stream, category } = useParams()
+  const location = useLocation()
   const [searchTerm, setSearchTerm] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState(null)
+  const [collegeList, setCollegeList] = useState([])
   const [filters, setFilters] = useState({
     location: '',
     fees: '',
     rating: ''
   })
-
-  const colleges = [
+  
+  // Get subcategory from location state if available
+  const subcategory = location.state?.itemName
+  
+  // Use either stream or category parameter depending on which route is used
+  const displayCategory = category || stream
+  
+  // Define colleges data with useMemo to prevent recreating on every render
+  const colleges = useMemo(() => [
     {
       id: 1,
       name: 'Indian Institute of Technology, Delhi',
@@ -51,7 +64,49 @@ const CollegesPage = () => {
       established: 1983,
       students: 10000
     }
-  ]
+  ], []);
+  
+  // Fetch colleges by category
+  useEffect(() => {
+    const fetchColleges = async () => {
+      if (!displayCategory) return
+      
+      setIsLoading(true)
+      try {
+        // For testing: Use local JSON for management category
+        if (displayCategory.toLowerCase() === 'management') {
+          let filteredColleges = [...managementCollegesData.colleges];
+          
+          // If subcategory is specified, filter by it (e.g., "MBA Colleges")
+          if (subcategory) {
+            const collegeType = subcategory.split(' ')[0].toLowerCase(); // Extract "MBA" from "MBA Colleges"
+            filteredColleges = filteredColleges.filter(college => {
+              // Check if any course name includes the college type
+              return college.courses && college.courses.some(course => 
+                course.name.toLowerCase().includes(collegeType.toLowerCase())
+              );
+            });
+          }
+          
+          setCollegeList(filteredColleges);
+        } else {
+          // This would be replaced with your actual API call for other categories
+          // const response = await fetch(`https://connect2college.com/api/colleges/${displayCategory}`)
+          // const data = await response.json()
+          // setCollegeList(data.colleges)
+          
+          // For now, just use the mock data for other categories
+          setCollegeList(colleges)
+        }
+      } catch (err) {
+        setError(err.message)
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    
+    fetchColleges()
+  }, [displayCategory, colleges, subcategory])
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -59,10 +114,10 @@ const CollegesPage = () => {
       <div className="bg-primary text-white py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl md:text-4xl font-bold mb-2 capitalize">
-            {stream} Colleges in India
+            {subcategory || displayCategory} Colleges in India
           </h1>
           <p className="text-xl text-gray-100">
-            Find the best {stream} colleges with detailed information about fees, placements, and admissions
+            Find the best {subcategory ? `${subcategory.toLowerCase()} colleges` : `${displayCategory} colleges`} with detailed information about fees, placements, and admissions
           </p>
         </div>
       </div>
@@ -123,7 +178,15 @@ const CollegesPage = () => {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* College List */}
           <div className="lg:col-span-2 space-y-6">
-            {colleges.map((college) => (
+            {isLoading ? (
+              <div className="flex items-center justify-center py-12">
+                <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
+              </div>
+            ) : error ? (
+              <div className="bg-red-50 text-red-600 p-4 rounded-lg">
+                {error}
+              </div>
+            ) : collegeList.map((college) => (
               <div key={college.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
                 <div className="md:flex">
                   <div className="md:w-1/3">
@@ -166,7 +229,7 @@ const CollegesPage = () => {
                       </div>
                       <div>
                         <div className="text-gray-500">Students</div>
-                        <div className="font-semibold">{college.students.toLocaleString()}</div>
+                        <div className="font-semibold">{typeof college.students === 'number' ? college.students.toLocaleString() : 'N/A'}</div>
                       </div>
                     </div>
                     
@@ -182,9 +245,9 @@ const CollegesPage = () => {
                       <button className="btn-primary">
                         Apply Now
                       </button>
-                      <button className="btn-secondary">
+                      <Link to={`/colleges/${displayCategory}/${college.id}`} className="btn-secondary">
                         View Details
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -198,8 +261,8 @@ const CollegesPage = () => {
             <div className="bg-white rounded-lg shadow-md p-6">
               <h3 className="text-lg font-bold text-gray-900 mb-4">Featured Colleges</h3>
               <div className="space-y-4">
-                {colleges.slice(0, 2).map((college) => (
-                  <div key={college.id} className="flex space-x-3">
+                {collegeList.slice(0, 2).map((college) => (
+                  <Link to={`/colleges/${displayCategory}/${college.id}`} key={college.id} className="flex space-x-3">
                     <img 
                       src={college.image} 
                       alt={college.name}
@@ -215,7 +278,7 @@ const CollegesPage = () => {
                         <span className="text-xs font-semibold">{college.rating}</span>
                       </div>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>

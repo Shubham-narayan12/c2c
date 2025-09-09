@@ -7,6 +7,7 @@ import ExamsPage from './pages/ExamsPage'
 import LoginPage from './pages/LoginPage'
 import SignupPage from './pages/SignupPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
+import ClickCollege from './pages/ClickColleges'
 import Footer from './components/Footer'
 
 function App() {
@@ -21,10 +22,15 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/colleges/:stream" element={<CollegesPage />} />
+          <Route path="/colleges/:category/:collegeName" element={<ClickCollege />} />
+          <Route path="/colleges/:category/:collegeName/:subroute" element={<ClickCollege />} />
           <Route path="/exams" element={<ExamsPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/college/:category" element={<CollegesPage />} />
+          <Route path="/college/:category/:collegeName" element={<ClickCollege />} />
+          <Route path="/college/:category/:collegeName/:subroute" element={<ClickCollege />} />
         </Routes>
       </main>
       {!isAuthPage(window.location.pathname) && <Footer />}

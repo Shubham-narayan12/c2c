@@ -179,6 +179,7 @@ const Header = () => {
                         <Link
                           key={subIndex}
                           to={`/colleges/${item.title.toLowerCase()}`}
+                          state={{ itemName: subItem }}
                           className="block px-4 py-2 text-gray-700 hover:bg-primary hover:text-white transition-colors rounded-md mx-1"
                         >
                           {subItem}
@@ -234,6 +235,7 @@ const Header = () => {
                         <Link
                           key={subIndex}
                           to={`/colleges/${item.title.toLowerCase()}`}
+                          state={{ itemName: subItem }}
                           className="block px-4 py-2 text-gray-600 hover:text-primary transition-colors"
                           onClick={() => {
                             setActiveDropdown(null)
