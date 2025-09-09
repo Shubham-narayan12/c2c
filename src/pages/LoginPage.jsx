@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { loginUser } from '../api/auth';
 
 const LoginPage = () => {
   const [formData, setFormData] = useState({
@@ -16,10 +17,20 @@ const LoginPage = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Handle login logic here
-    console.log('Login submitted:', formData);
+
+    try {
+      const res = await loginUser({ email, password });
+      if (res.data.success) {
+        localStorage.setItem("isLoggedIn", "true");
+        console.log("Login submitted:", formData);
+      } else {
+        throw new Error(res.data.message || "Login failed");
+      }
+    } catch (err) {
+      setError(err.response?.data?.message || err.message || "Login error");
+    }
   };
 
   return (
