@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import Sidebar from './sidebar'; // Adjust the path as necessary
+import Sidebar from './Sidebar'; // Adjust the path as necessary
 
 const Facilities = (props) => {
   const [showMoreLikes, setShowMoreLikes] = useState(false);

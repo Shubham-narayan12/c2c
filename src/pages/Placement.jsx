@@ -1,5 +1,5 @@
 import React from "react";
-import Sidebar from "./sidebar"; // Ensure this import path is correct
+import Sidebar from "./Sidebar"; // Ensure this import path is correct
 
 const Placement = (props) => {
   // Check if any placement data is available
