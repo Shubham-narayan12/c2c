@@ -8,6 +8,7 @@ import LoginPage from './pages/LoginPage'
 import SignupPage from './pages/SignupPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ClickCollege from './pages/ClickColleges'
+import NotFound from './pages/NotFound'
 import Footer from './components/Footer'
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
           <Route path="/college/:category" element={<CollegesPage />} />
           <Route path="/college/:category/:collegeName" element={<ClickCollege />} />
           <Route path="/college/:category/:collegeName/:subroute" element={<ClickCollege />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       {!isAuthPage(window.location.pathname) && <Footer />}
