@@ -10,6 +10,7 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ClickCollege from './pages/ClickColleges'
 import NotFound from './pages/NotFound'
 import Footer from './components/Footer'
+import AuthSuccess from './pages/AuthSuccess'
 
 function App() {
   const isAuthPage = (pathname) => {
@@ -22,6 +23,7 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/auth-success" element={<AuthSuccess />} />
           <Route path="/colleges/:stream" element={<CollegesPage />} />
           <Route path="/colleges/:category/:collegeName" element={<ClickCollege />} />
           <Route path="/colleges/:category/:collegeName/:subroute" element={<ClickCollege />} />

@@ -134,6 +134,7 @@ const LoginPage = () => {
 
               <div className="mt-6">
                 <button
+                onClick={()=>window.open("http://localhost:5000/api/v1/auth/google","_self")}
                   type="button"
                   className="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50"
                 >
