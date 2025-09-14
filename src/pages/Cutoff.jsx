@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import PropTypes from 'prop-types';
 import Sidebar from "./Sidebar";
 
 const Cutoff = (props) => {
@@ -7,25 +8,28 @@ const Cutoff = (props) => {
   const [selectedCourse, setSelectedCourse] = useState(""); // New state for selected course
   const itemsPerPage = 5;
 
-  const isDataAvailable = props.courses;
+  // Extract data from props or collegeData prop
+  const collegeData = props.collegeData || props;
+  const courses = collegeData?.courses || [];
+  const isDataAvailable = courses && courses.length > 0;
 
   const allQuotas =
-    props.courses?.flatMap((course) =>
-      course.quotas.map((quota) => quota.quotaType)
-    ) || [];
+    courses.flatMap((course) =>
+      (course.quotas || []).map((quota) => quota.quotaType)
+    );
   const uniqueQuotas = Array.from(new Set(allQuotas)).sort();
 
-  const allCourses = props.courses?.map((course) => course.name) || []; // List of all course names
+  const allCourses = courses.map((course) => course.name) || []; // List of all course names
   const uniqueCourses = Array.from(new Set(allCourses)).sort(); // Unique course names
 
   const rows =
-    props.courses?.flatMap((course) =>
-      course.quotas.map((quota) => ({
+    courses.flatMap((course) =>
+      (course.quotas || []).map((quota) => ({
         courseName: course.name,
         quotaType: quota.quotaType,
         closingRank: quota.closingRank,
       }))
-    ) || [];
+    );
 
   // Filter based on selected quota and course
   const filteredRows = rows.filter((row) => {
@@ -64,7 +68,7 @@ const Cutoff = (props) => {
   const managementTable = (
     <div className="overflow-x-auto">
       <h2 className="text-2xl font-bold mb-6 text-gray-800 border-b-2 border-[#ab0c2f] pb-2 inline-block">
-        {props.ManagementCourseName || 'Course Cutoffs'}
+        {collegeData.ManagementCourseName || collegeData.managementHeaderName1 || 'Course Cutoffs'}
       </h2>
       {isDataAvailable ? (
         <>
@@ -206,21 +210,21 @@ const Cutoff = (props) => {
   return (
     <div className="max-w-7xl mx-auto p-6 flex flex-col lg:flex-row">
       <div className="lg:w-3/4 w-full lg:pr-6">
-        {props.CutoffParagraph1 && (
+        {collegeData.CutoffParagraph1 && (
           <div className="mb-6">
             <p className="text-2xl font-bold text-gray-800 border-b-2 border-[#ab0c2f] pb-2 inline-block">
-              {props.CutoffParagraph1}
+              {collegeData.CutoffParagraph1}
             </p>
           </div>
         )}
 
         {/* Table of Contents */}
-        {props.CutoffTopic && props.CutoffAboutInfo && (
+        {(collegeData.CutoffTopic || collegeData.CutoffAboutInfo) && (
           <div className="bg-white p-6 rounded-lg shadow-md border border-gray-100 mb-6">
             <h2 className="text-xl font-semibold mb-4 text-gray-800 border-l-4 border-[#ab0c2f] pl-3">
-              {props.CutoffTopic}
+              {collegeData.CutoffTopic || "Entrance Exam Cutoff"}
             </h2>
-            <p className="text-gray-700 leading-relaxed">{props.CutoffAboutInfo}</p>
+            <p className="text-gray-700 leading-relaxed">{collegeData.CutoffAboutInfo}</p>
           </div>
         )}
         {managementTable}
@@ -228,15 +232,32 @@ const Cutoff = (props) => {
 
       {/* Sidebar */}
       <Sidebar
-        applynowlink={props.applynowlink}
-        brochurelink={props.brochurelink}
-        SidebarAdvertiseNameVideos1={props.SidebarAdvertiseNameVideos1}
-        SidebarAdvertiseVideosSction1={props.SidebarAdvertiseVideosSction1}
-        SidebarAdvertiseVideosSction2={props.SidebarAdvertiseVideosSction2}
-        SidebarAdvertiseNameVideos2={props.SidebarAdvertiseVideosSction2}
+        applynowlink={collegeData.applynowlink || collegeData.brochurelink}
+        brochurelink={collegeData.brochurelink}
+        SidebarAdvertiseNameVideos1={collegeData.SidebarAdvertiseNameVideos1}
+        SidebarAdvertiseVideosSction1={collegeData.SidebarAdvertiseVideosSction1}
+        SidebarAdvertiseVideosSction2={collegeData.SidebarAdvertiseVideosSction2}
+        SidebarAdvertiseNameVideos2={collegeData.SidebarAdvertiseNameVideos2}
       />
     </div>
   );
+};
+
+Cutoff.propTypes = {
+  collegeData: PropTypes.object,
+  courses: PropTypes.array,
+  CutoffParagraph1: PropTypes.string,
+  CutoffTopic: PropTypes.string,
+  CutoffAboutInfo: PropTypes.string,
+  ManagementCourseName: PropTypes.string,
+  managementHeaderName1: PropTypes.string,
+  managementheadernameCutoff1: PropTypes.string,
+  applynowlink: PropTypes.string,
+  brochurelink: PropTypes.string,
+  SidebarAdvertiseNameVideos1: PropTypes.string,
+  SidebarAdvertiseVideosSction1: PropTypes.string,
+  SidebarAdvertiseVideosSction2: PropTypes.string,
+  SidebarAdvertiseNameVideos2: PropTypes.string,
 };
 
 export default Cutoff;

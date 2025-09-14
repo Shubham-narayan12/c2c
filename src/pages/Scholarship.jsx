@@ -1,23 +1,32 @@
-import React from 'react';
-import Sidebar from './Sidebar';
+import PropTypes from 'prop-types';
+import CustomSidebar from './CustomSidebar';
 
 const Scholarship = (props) => {
+  // Support both direct props and collegeData prop
+  const collegeData = props.collegeData || props;
+  
   // Check if scholarship data is available
-  const hasScholarshipData = props.ScholarshipName1 || props.ScholarshipName2 || props.ScholarshipName3 || 
-                             props.ScholarshipName4 || props.ScholarshipName5 || props.ScholarshipName6 || 
-                             props.ScholarshipName7 || props.ScholarshipName8 || props.ScholarshipName9 || 
-                             props.ScholarshipName10;
+  const hasScholarshipData = collegeData.ScholarshipName1 || collegeData.scholarshipName1 || 
+                             collegeData.ScholarshipName2 || collegeData.scholarshipName2 || 
+                             collegeData.ScholarshipName3 || collegeData.scholarshipName3 || 
+                             collegeData.ScholarshipName4 || collegeData.scholarshipName4 || 
+                             collegeData.ScholarshipName5 || collegeData.scholarshipName5 || 
+                             collegeData.ScholarshipName6 || collegeData.scholarshipName6 || 
+                             collegeData.ScholarshipName7 || collegeData.scholarshipName7 || 
+                             collegeData.ScholarshipName8 || collegeData.scholarshipName8 || 
+                             collegeData.ScholarshipName9 || collegeData.scholarshipName9 || 
+                             collegeData.ScholarshipName10 || collegeData.scholarshipName10;
 
   return (
-    <div className="flex flex-col lg:flex-row p-5 lg:space-x-4">
+    <div className="flex flex-col lg:flex-row p-4 space-y-8 lg:space-y-0 lg:space-x-4">
       {/* Main Content */}
-      <main className="lg:w-2/3 w-full py-8">
+      <div className="lg:w-2/3 space-y-8">
         <div className="bg-white p-6 rounded-lg shadow-md border border-gray-100 mb-8">
           <h2 className="text-2xl font-bold text-gray-800 border-b-2 border-[#ab0c2f] pb-2 inline-block mb-6">
-            {props.CollegeName} Scholarships
+            {collegeData.CollegeName || collegeData.name} Scholarships
           </h2>
           <p className="text-gray-700 leading-relaxed mb-4">
-            {props.ScholarshipDescription}
+            {collegeData.ScholarshipDescription || collegeData.scholarshipDescription}
           </p>
         </div>
         
@@ -56,9 +65,10 @@ const Scholarship = (props) => {
                 <tbody className="bg-white divide-y divide-gray-200">
                   {/* Map through the scholarships */}
                   {Array.from({ length: 10 }, (_, index) => {
-                    const name = props[`ScholarshipName${index + 1}`];
-                    const criteria = props[`ScholarshipEligibilCriteria${index + 1}`];
-                    const award = props[`ScholarshipAward${index + 1}`];
+                    const num = index + 1;
+                    const name = collegeData[`ScholarshipName${num}`] || collegeData[`scholarshipName${num}`];
+                    const criteria = collegeData[`ScholarshipEligibilCriteria${num}`] || collegeData[`scholarshipEligibilCriteria${num}`];
+                    const award = collegeData[`ScholarshipAward${num}`] || collegeData[`scholarshipAward${num}`];
 
                     return name ? (
                       <tr key={index} className={index % 2 === 0 ? 'bg-white hover:bg-gray-50' : 'bg-gray-50 hover:bg-gray-100'}>
@@ -99,27 +109,51 @@ const Scholarship = (props) => {
                   Looking for Financial Aid?
                 </h4>
                 <p className="text-sm text-gray-600">
-                  Contact the college's financial aid office directly for the most up-to-date information 
+                  Contact the college&apos;s financial aid office directly for the most up-to-date information 
                   regarding scholarships, grants, and other financial assistance programs.
                 </p>
               </div>
             </div>
           </div>
         )}
-      </main>
+      </div>
 
-      {/* Sidebar Section - Right on desktop, below on mobile */}
-
-      <Sidebar
-        applynowlink={props.applynowlink}
-        brochurelink={props.brochurelink}
-        SidebarAdvertiseNameVideos1={props.SidebarAdvertiseNameVideos1}
-        SidebarAdvertiseVideosSction1={props.SidebarAdvertiseVideosSction1}
-        SidebarAdvertiseVideosSction2={props.SidebarAdvertiseNameVideos2}
-        SidebarAdvertiseNameVideos2={props.SidebarAdvertiseVideosSction2}
-      />
+      {/* Sidebar Section */}
+      <div className="lg:w-1/3 w-full">
+        <CustomSidebar
+          applynowlink={collegeData.applynowlink || collegeData.applyNowLink}
+          brochurelink={collegeData.brochurelink || collegeData.brochureLink}
+          SidebarAdvertiseNameVideos1={collegeData.SidebarAdvertiseNameVideos1 || collegeData.sidebarAdvertiseNameVideos1}
+          SidebarAdvertiseVideosSction1={collegeData.SidebarAdvertiseVideosSction1 || collegeData.sidebarAdvertiseVideosSction1}
+          SidebarAdvertiseNameVideos2={collegeData.SidebarAdvertiseNameVideos2 || collegeData.sidebarAdvertiseNameVideos2}
+          SidebarAdvertiseVideosSction2={collegeData.SidebarAdvertiseVideosSction2 || collegeData.sidebarAdvertiseVideosSction2}
+        />
+      </div>
     </div>
   );
-}
+};
+
+// PropTypes validation
+Scholarship.propTypes = {
+  collegeData: PropTypes.object,
+  // Direct props for backward compatibility
+  CollegeName: PropTypes.string,
+  name: PropTypes.string,
+  ScholarshipDescription: PropTypes.string,
+  scholarshipDescription: PropTypes.string,
+  applynowlink: PropTypes.string,
+  applyNowLink: PropTypes.string,
+  brochurelink: PropTypes.string,
+  brochureLink: PropTypes.string,
+  SidebarAdvertiseNameVideos1: PropTypes.string,
+  sidebarAdvertiseNameVideos1: PropTypes.string,
+  SidebarAdvertiseVideosSction1: PropTypes.string,
+  sidebarAdvertiseVideosSction1: PropTypes.string,
+  SidebarAdvertiseNameVideos2: PropTypes.string,
+  sidebarAdvertiseNameVideos2: PropTypes.string,
+  SidebarAdvertiseVideosSction2: PropTypes.string,
+  sidebarAdvertiseVideosSction2: PropTypes.string
+  // We're not listing all the individual scholarshipName props as they're dynamically accessed
+};
 
 export default Scholarship;

@@ -3,22 +3,61 @@ import CustomSidebar from "./CustomSidebar";
 import PropTypes from "prop-types";
 
 const FAQ = (props) => {
+  // Support both direct props and collegeData prop
+  const collegeData = props.collegeData || props;
+
   const [expandedFAQ, setExpandedFAQ] = useState(null);
 
   // Create an array of FAQ data
   const faqData = [
-    { question: props.FAQquestion1, answer: props.FAQAns1 },
-    { question: props.FAQquestion2, answer: props.FAQAns2 },
-    { question: props.FAQquestion3, answer: props.FAQAns3 },
-    { question: props.FAQquestion4, answer: props.FAQAns4 },
-    { question: props.FAQquestion5, answer: props.FAQAns5 },
-    { question: props.FAQquestion6, answer: props.FAQAns6 },
-    { question: props.FAQquestion7, answer: props.FAQAns7 },
-    { question: props.FAQquestion8, answer: props.FAQAns8 },
-    { question: props.FAQquestion9, answer: props.FAQAns9 },
-    { question: props.FAQquestion10, answer: props.FAQAns10 },
-    { question: props.FAQquestion11, answer: props.FAQAns11 },
-    { question: props.FAQquestion12, answer: props.FAQAns12 },
+    { 
+      question: collegeData.FAQquestion1 || collegeData.faqQuestion1, 
+      answer: collegeData.FAQAns1 || collegeData.faqAns1
+    },
+    { 
+      question: collegeData.FAQquestion2 || collegeData.faqQuestion2, 
+      answer: collegeData.FAQAns2 || collegeData.faqAns2
+    },
+    { 
+      question: collegeData.FAQquestion3 || collegeData.faqQuestion3, 
+      answer: collegeData.FAQAns3 || collegeData.faqAns3
+    },
+    { 
+      question: collegeData.FAQquestion4 || collegeData.faqQuestion4, 
+      answer: collegeData.FAQAns4 || collegeData.faqAns4
+    },
+    { 
+      question: collegeData.FAQquestion5 || collegeData.faqQuestion5, 
+      answer: collegeData.FAQAns5 || collegeData.faqAns5
+    },
+    { 
+      question: collegeData.FAQquestion6 || collegeData.faqQuestion6, 
+      answer: collegeData.FAQAns6 || collegeData.faqAns6
+    },
+    { 
+      question: collegeData.FAQquestion7 || collegeData.faqQuestion7, 
+      answer: collegeData.FAQAns7 || collegeData.faqAns7
+    },
+    { 
+      question: collegeData.FAQquestion8 || collegeData.faqQuestion8, 
+      answer: collegeData.FAQAns8 || collegeData.faqAns8
+    },
+    { 
+      question: collegeData.FAQquestion9 || collegeData.faqQuestion9, 
+      answer: collegeData.FAQAns9 || collegeData.faqAns9
+    },
+    { 
+      question: collegeData.FAQquestion10 || collegeData.faqQuestion10, 
+      answer: collegeData.FAQAns10 || collegeData.faqAns10
+    },
+    { 
+      question: collegeData.FAQquestion11 || collegeData.faqQuestion11, 
+      answer: collegeData.FAQAns11 || collegeData.faqAns11
+    },
+    { 
+      question: collegeData.FAQquestion12 || collegeData.faqQuestion12, 
+      answer: collegeData.FAQAns12 || collegeData.faqAns12
+    },
   ];
 
   // Filter out any FAQs that don't have questions
@@ -113,12 +152,12 @@ const FAQ = (props) => {
           <div className="w-full md:w-1/3 mt-6 md:mt-0">
             <div className="w-full">
               <CustomSidebar
-                applynowlink={props.applynowlink}
-                brochurelink={props.brochurelink}
-                SidebarAdvertiseNameVideos1={props.SidebarAdvertiseNameVideos1}
-                SidebarAdvertiseVideosSction1={props.SidebarAdvertiseVideosSction1}
-                SidebarAdvertiseVideosSction2={props.SidebarAdvertiseNameVideos2}
-                SidebarAdvertiseNameVideos2={props.SidebarAdvertiseVideosSction2}
+                applynowlink={collegeData.applynowlink || collegeData.applyNowLink}
+                brochurelink={collegeData.brochurelink || collegeData.brochureLink}
+                SidebarAdvertiseNameVideos1={collegeData.SidebarAdvertiseNameVideos1 || collegeData.sidebarAdvertiseNameVideos1}
+                SidebarAdvertiseVideosSction1={collegeData.SidebarAdvertiseVideosSction1 || collegeData.sidebarAdvertiseVideosSction1}
+                SidebarAdvertiseNameVideos2={collegeData.SidebarAdvertiseNameVideos2 || collegeData.sidebarAdvertiseNameVideos2}
+                SidebarAdvertiseVideosSction2={collegeData.SidebarAdvertiseVideosSction2 || collegeData.sidebarAdvertiseVideosSction2}
               />
             </div>
           </div>
@@ -126,6 +165,48 @@ const FAQ = (props) => {
       </div>
     </div>
   );
+};
+
+// PropTypes validation
+FAQ.propTypes = {
+  collegeData: PropTypes.object,
+  // Direct props for backward compatibility
+  FAQquestion1: PropTypes.string,
+  FAQAns1: PropTypes.string,
+  FAQquestion2: PropTypes.string,
+  FAQAns2: PropTypes.string,
+  FAQquestion3: PropTypes.string,
+  FAQAns3: PropTypes.string,
+  FAQquestion4: PropTypes.string,
+  FAQAns4: PropTypes.string,
+  FAQquestion5: PropTypes.string,
+  FAQAns5: PropTypes.string,
+  FAQquestion6: PropTypes.string,
+  FAQAns6: PropTypes.string,
+  FAQquestion7: PropTypes.string,
+  FAQAns7: PropTypes.string,
+  FAQquestion8: PropTypes.string,
+  FAQAns8: PropTypes.string,
+  FAQquestion9: PropTypes.string,
+  FAQAns9: PropTypes.string,
+  FAQquestion10: PropTypes.string,
+  FAQAns10: PropTypes.string,
+  FAQquestion11: PropTypes.string,
+  FAQAns11: PropTypes.string,
+  FAQquestion12: PropTypes.string,
+  FAQAns12: PropTypes.string,
+  applynowlink: PropTypes.string,
+  applyNowLink: PropTypes.string,
+  brochurelink: PropTypes.string,
+  brochureLink: PropTypes.string,
+  SidebarAdvertiseNameVideos1: PropTypes.string,
+  sidebarAdvertiseNameVideos1: PropTypes.string,
+  SidebarAdvertiseVideosSction1: PropTypes.string,
+  sidebarAdvertiseVideosSction1: PropTypes.string,
+  SidebarAdvertiseNameVideos2: PropTypes.string,
+  sidebarAdvertiseNameVideos2: PropTypes.string,
+  SidebarAdvertiseVideosSction2: PropTypes.string,
+  sidebarAdvertiseVideosSction2: PropTypes.string
 };
 
 export default FAQ;

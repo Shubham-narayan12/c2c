@@ -3,25 +3,27 @@ import CustomSidebar from './CustomSidebar';
 import PropTypes from 'prop-types';
 
 const Ranking = (props) => {
-  const hasWeekRanking = props.RankingWeekStream1 && props.RankingWeekStream2;
-  const hasNIRFRanking = props.RankingNIRFStream1 && props.RankingNIRFStream2;
+  // Support both direct props and collegeData prop
+  const collegeData = props.collegeData || props;
+  const hasWeekRanking = collegeData.RankingWeekStream1 && collegeData.RankingWeekStream2;
+  const hasNIRFRanking = collegeData.RankingNIRFStream1 && collegeData.RankingNIRFStream2;
 
   return (
     <div className="bg-white min-h-screen">
       <div className="bg-white shadow-lg rounded-lg overflow-hidden border border-gray-200 mb-6">
         <div className="bg-gradient-to-r from-[#ab0c2f] to-[#cc0e38] p-4">
           <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-white">
-            {props.CollegeName} Ranking {props.RankingYear || '2025'}
+            {collegeData.CollegeName || collegeData.name} Ranking {collegeData.RankingYear || collegeData.rankingYear || '2025'}
           </h2>
           <p className="text-gray-100 text-sm mt-1">
-            {props.RankingInfo || 'National and International Rankings'}
+            {collegeData.RankingInfo || collegeData.rankingInfo || 'National and International Rankings'}
           </p>
         </div>
         
         <div className="p-6">
           <p className="text-gray-700 leading-relaxed">
-            {props.RankingDescriptionHeader || 
-              `${props.CollegeName} has been consistently ranked among the top institutions in various national and international rankings.`}
+            {collegeData.RankingDescriptionHeader || collegeData.rankingDescriptionHeader || 
+              `${collegeData.CollegeName || collegeData.name} has been consistently ranked among the top institutions in various national and international rankings.`}
           </p>
         </div>
       </div>
@@ -34,13 +36,13 @@ const Ranking = (props) => {
           <div className="bg-white shadow-lg rounded-lg overflow-hidden border border-gray-200 mb-6">
             <div className="bg-gray-100 p-4 border-b border-gray-200">
               <h3 className="text-lg md:text-xl font-bold text-gray-800">
-                {props.RankingWeekRankingName || 'Weekly Rankings'}
+                {collegeData.RankingWeekRankingName || collegeData.rankingWeekRankingName || 'Weekly Rankings'}
               </h3>
             </div>
             
             <div className="p-6">
               <p className="text-gray-700 mb-4">
-                {props.RankingWeekDescription1 || 
+                {collegeData.RankingWeekDescription1 || collegeData.rankingWeekDescription1 || 
                   'These rankings show how the institution compares to others on a yearly basis.'}
               </p>
               
@@ -57,20 +59,20 @@ const Ranking = (props) => {
                     </thead>
                     <tbody>
                       <tr className="bg-white">
-                        <td className="border px-4 py-3 font-medium text-gray-800">{props.RankingWeekStream1}</td>
+                        <td className="border px-4 py-3 font-medium text-gray-800">{collegeData.RankingWeekStream1 || collegeData.rankingWeekStream1}</td>
                         <td className="border px-4 py-3 text-gray-700">
-                          <span className="bg-[#ab0c2f] text-white py-1 px-2 rounded-md font-medium">{props.Ranking1Week2024}</span>
+                          <span className="bg-[#ab0c2f] text-white py-1 px-2 rounded-md font-medium">{collegeData.Ranking1Week2024 || collegeData.ranking1Week2024}</span>
                         </td>
-                        <td className="border px-4 py-3 text-gray-700">{props.Ranking1Week2023}</td>
-                        <td className="border px-4 py-3 text-gray-700">{props.Ranking1Week2022}</td>
+                        <td className="border px-4 py-3 text-gray-700">{collegeData.Ranking1Week2023 || collegeData.ranking1Week2023}</td>
+                        <td className="border px-4 py-3 text-gray-700">{collegeData.Ranking1Week2022 || collegeData.ranking1Week2022}</td>
                       </tr>
                       <tr className="bg-gray-50">
-                        <td className="border px-4 py-3 font-medium text-gray-800">{props.RankingWeekStream2}</td>
+                        <td className="border px-4 py-3 font-medium text-gray-800">{collegeData.RankingWeekStream2 || collegeData.rankingWeekStream2}</td>
                         <td className="border px-4 py-3 text-gray-700">
-                          <span className="bg-[#ab0c2f] text-white py-1 px-2 rounded-md font-medium">{props.Ranking2Week2024}</span>
+                          <span className="bg-[#ab0c2f] text-white py-1 px-2 rounded-md font-medium">{collegeData.Ranking2Week2024 || collegeData.ranking2Week2024}</span>
                         </td>
-                        <td className="border px-4 py-3 text-gray-700">{props.Ranking2Week2023}</td>
-                        <td className="border px-4 py-3 text-gray-700">{props.Ranking2Week2022}</td>
+                        <td className="border px-4 py-3 text-gray-700">{collegeData.Ranking2Week2023 || collegeData.ranking2Week2023}</td>
+                        <td className="border px-4 py-3 text-gray-700">{collegeData.Ranking2Week2022 || collegeData.ranking2Week2022}</td>
                       </tr>
                     </tbody>
                   </table>
@@ -92,13 +94,13 @@ const Ranking = (props) => {
           <div className="bg-white shadow-lg rounded-lg overflow-hidden border border-gray-200 mb-6">
             <div className="bg-gray-100 p-4 border-b border-gray-200">
               <h3 className="text-lg md:text-xl font-bold text-gray-800">
-                {props.RankingNIRFRankingName || 'NIRF Rankings'}
+                {collegeData.RankingNIRFRankingName || collegeData.rankingNIRFRankingName || 'NIRF Rankings'}
               </h3>
             </div>
             
             <div className="p-6">
               <p className="text-gray-700 mb-4">
-                {props.RankingDescription2 || 
+                {collegeData.RankingDescription2 || collegeData.rankingDescription2 || 
                   'National Institutional Ranking Framework (NIRF) rankings are a key measure of institutional quality in India.'}
               </p>
               
@@ -115,20 +117,20 @@ const Ranking = (props) => {
                     </thead>
                     <tbody>
                       <tr className="bg-white">
-                        <td className="border px-4 py-3 font-medium text-gray-800">{props.RankingNIRFStream1}</td>
+                        <td className="border px-4 py-3 font-medium text-gray-800">{collegeData.RankingNIRFStream1 || collegeData.rankingNIRFStream1}</td>
                         <td className="border px-4 py-3 text-gray-700">
-                          <span className="bg-[#ab0c2f] text-white py-1 px-2 rounded-md font-medium">{props.Ranking1NIRF2024}</span>
+                          <span className="bg-[#ab0c2f] text-white py-1 px-2 rounded-md font-medium">{collegeData.Ranking1NIRF2024 || collegeData.ranking1NIRF2024}</span>
                         </td>
-                        <td className="border px-4 py-3 text-gray-700">{props.Ranking1NIRF2023}</td>
-                        <td className="border px-4 py-3 text-gray-700">{props.Ranking1NIRF2022}</td>
+                        <td className="border px-4 py-3 text-gray-700">{collegeData.Ranking1NIRF2023 || collegeData.ranking1NIRF2023}</td>
+                        <td className="border px-4 py-3 text-gray-700">{collegeData.Ranking1NIRF2022 || collegeData.ranking1NIRF2022}</td>
                       </tr>
                       <tr className="bg-gray-50">
-                        <td className="border px-4 py-3 font-medium text-gray-800">{props.RankingNIRFStream2}</td>
+                        <td className="border px-4 py-3 font-medium text-gray-800">{collegeData.RankingNIRFStream2 || collegeData.rankingNIRFStream2}</td>
                         <td className="border px-4 py-3 text-gray-700">
-                          <span className="bg-[#ab0c2f] text-white py-1 px-2 rounded-md font-medium">{props.Ranking2NIRF2024}</span>
+                          <span className="bg-[#ab0c2f] text-white py-1 px-2 rounded-md font-medium">{collegeData.Ranking2NIRF2024 || collegeData.ranking2NIRF2024}</span>
                         </td>
-                        <td className="border px-4 py-3 text-gray-700">{props.Ranking2NIRF2023}</td>
-                        <td className="border px-4 py-3 text-gray-700">{props.Ranking2NIRF2022}</td>
+                        <td className="border px-4 py-3 text-gray-700">{collegeData.Ranking2NIRF2023 || collegeData.ranking2NIRF2023}</td>
+                        <td className="border px-4 py-3 text-gray-700">{collegeData.Ranking2NIRF2022 || collegeData.ranking2NIRF2022}</td>
                       </tr>
                     </tbody>
                   </table>
@@ -151,18 +153,52 @@ const Ranking = (props) => {
         <div className="w-full md:w-1/4">
           <div className="w-full">
             <CustomSidebar 
-              applynowlink={props.applynowlink}
-              brochurelink={props.brochurelink}
-              SidebarAdvertiseNameVideos1={props.SidebarAdvertiseNameVideos1}
-              SidebarAdvertiseVideosSction1={props.SidebarAdvertiseVideosSction1}
-              SidebarAdvertiseVideosSction2={props.SidebarAdvertiseNameVideos2}
-              SidebarAdvertiseNameVideos2={props.SidebarAdvertiseVideosSction2}
+              applynowlink={collegeData.applynowlink || collegeData.brochurelink}
+              brochurelink={collegeData.brochurelink}
+              SidebarAdvertiseNameVideos1={collegeData.SidebarAdvertiseNameVideos1}
+              SidebarAdvertiseVideosSction1={collegeData.SidebarAdvertiseVideosSction1}
+              SidebarAdvertiseVideosSction2={collegeData.SidebarAdvertiseVideosSction2}
+              SidebarAdvertiseNameVideos2={collegeData.SidebarAdvertiseNameVideos2}
             />
           </div>
         </div>
       </div>
     </div>
   );
+};
+
+Ranking.propTypes = {
+  collegeData: PropTypes.object,
+  CollegeName: PropTypes.string,
+  RankingYear: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  RankingInfo: PropTypes.string,
+  RankingDescriptionHeader: PropTypes.string,
+  RankingWeekRankingName: PropTypes.string,
+  RankingWeekDescription1: PropTypes.string,
+  RankingDescription2: PropTypes.string,
+  RankingWeekStream1: PropTypes.string,
+  Ranking1Week2024: PropTypes.string,
+  Ranking1Week2023: PropTypes.string,
+  Ranking1Week2022: PropTypes.string,
+  RankingWeekStream2: PropTypes.string,
+  Ranking2Week2024: PropTypes.string,
+  Ranking2Week2023: PropTypes.string,
+  Ranking2Week2022: PropTypes.string,
+  RankingNIRFRankingName: PropTypes.string,
+  RankingNIRFStream1: PropTypes.string,
+  Ranking1NIRF2024: PropTypes.string,
+  Ranking1NIRF2023: PropTypes.string,
+  Ranking1NIRF2022: PropTypes.string,
+  RankingNIRFStream2: PropTypes.string,
+  Ranking2NIRF2024: PropTypes.string,
+  Ranking2NIRF2023: PropTypes.string,
+  Ranking2NIRF2022: PropTypes.string,
+  applynowlink: PropTypes.string,
+  brochurelink: PropTypes.string,
+  SidebarAdvertiseNameVideos1: PropTypes.string,
+  SidebarAdvertiseVideosSction1: PropTypes.string,
+  SidebarAdvertiseVideosSction2: PropTypes.string,
+  SidebarAdvertiseNameVideos2: PropTypes.string,
 };
 
 export default Ranking;
