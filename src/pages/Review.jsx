@@ -69,25 +69,28 @@ RatingInputComponent.propTypes = {
   newReview: PropTypes.object.isRequired
 };
 
-const Review = ({ 
-  collegeId, 
-  CollegeName,
-  slug,
-  ReviewLike1,
-  ReviewLike2,
-  ReviewLike3,
-  ReviewLike4,
-  ReviewDilike1,
-  ReviewDilike2,
-  ReviewDilike3,
-  ReviewDilike4,
-  applynowlink,
-  brochurelink,
-  SidebarAdvertiseNameVideos1,
-  SidebarAdvertiseVideosSction1,
-  SidebarAdvertiseVideosSction2,
-  SidebarAdvertiseNameVideos2
-}) => {
+const Review = (props) => {
+  // Support both direct props and collegeData prop
+  const collegeData = props.collegeData || props;
+  
+  // Extract properties with camelCase/PascalCase support
+  const collegeId = collegeData.collegeId || collegeData.CollegeId;
+  const CollegeName = collegeData.name || collegeData.CollegeName; 
+  const slug = collegeData.slug;
+  const ReviewLike1 = collegeData.reviewLike1 || collegeData.ReviewLike1;
+  const ReviewLike2 = collegeData.reviewLike2 || collegeData.ReviewLike2;
+  const ReviewLike3 = collegeData.reviewLike3 || collegeData.ReviewLike3;
+  const ReviewLike4 = collegeData.reviewLike4 || collegeData.ReviewLike4;
+  const ReviewDilike1 = collegeData.reviewDislike1 || collegeData.ReviewDilike1;
+  const ReviewDilike2 = collegeData.reviewDislike2 || collegeData.ReviewDilike2;
+  const ReviewDilike3 = collegeData.reviewDislike3 || collegeData.ReviewDilike3;
+  const ReviewDilike4 = collegeData.reviewDislike4 || collegeData.ReviewDilike4;
+  const applynowlink = collegeData.applyNowLink || collegeData.applynowlink;
+  const brochurelink = collegeData.brochureLink || collegeData.brochurelink;
+  const SidebarAdvertiseNameVideos1 = collegeData.sidebarAdvertiseNameVideos1 || collegeData.SidebarAdvertiseNameVideos1;
+  const SidebarAdvertiseVideosSction1 = collegeData.sidebarAdvertiseVideosSction1 || collegeData.SidebarAdvertiseVideosSction1;
+  const SidebarAdvertiseVideosSction2 = collegeData.sidebarAdvertiseVideosSction2 || collegeData.SidebarAdvertiseVideosSction2;
+  const SidebarAdvertiseNameVideos2 = collegeData.sidebarAdvertiseNameVideos2 || collegeData.SidebarAdvertiseNameVideos2;
   const [reviews, setReviews] = useState([]);
   const [averageRating, setAverageRating] = useState(0);
   const [ratingCounts, setRatingCounts] = useState({1: 0, 2: 0, 3: 0, 4: 0, 5: 0});
@@ -431,6 +434,11 @@ const Review = ({
       newReview={newReview}
     />
   );
+
+  RatingInput.propTypes = {
+    category: PropTypes.string.isRequired,
+    label: PropTypes.string.isRequired
+  };
 
   const filteredReviews = getFilteredReviews();
   const totalReviews = reviews.length;
@@ -778,8 +786,14 @@ const Review = ({
 };
 
 Review.propTypes = {
+  // Support for collegeData object
+  collegeData: PropTypes.object,
+  
+  // Direct props (PascalCase)
   collegeId: PropTypes.string,
+  CollegeId: PropTypes.string,
   CollegeName: PropTypes.string,
+  name: PropTypes.string,
   slug: PropTypes.string,
   ReviewLike1: PropTypes.string,
   ReviewLike2: PropTypes.string,
@@ -794,12 +808,30 @@ Review.propTypes = {
   SidebarAdvertiseNameVideos1: PropTypes.string,
   SidebarAdvertiseVideosSction1: PropTypes.string,
   SidebarAdvertiseVideosSction2: PropTypes.string,
-  SidebarAdvertiseNameVideos2: PropTypes.string
+  SidebarAdvertiseNameVideos2: PropTypes.string,
+  
+  // Direct props (camelCase)
+  reviewLike1: PropTypes.string,
+  reviewLike2: PropTypes.string,
+  reviewLike3: PropTypes.string,
+  reviewLike4: PropTypes.string,
+  reviewDislike1: PropTypes.string,
+  reviewDislike2: PropTypes.string,
+  reviewDislike3: PropTypes.string,
+  reviewDislike4: PropTypes.string,
+  applyNowLink: PropTypes.string,
+  brochureLink: PropTypes.string,
+  sidebarAdvertiseNameVideos1: PropTypes.string,
+  sidebarAdvertiseVideosSction1: PropTypes.string,
+  sidebarAdvertiseVideosSction2: PropTypes.string,
+  sidebarAdvertiseNameVideos2: PropTypes.string
 };
 
 Review.defaultProps = {
   collegeId: '',
+  CollegeId: '',
   CollegeName: 'College',
+  name: 'College',
   slug: '',
   ReviewLike1: '',
   ReviewLike2: '',
@@ -814,7 +846,21 @@ Review.defaultProps = {
   SidebarAdvertiseNameVideos1: '',
   SidebarAdvertiseVideosSction1: '',
   SidebarAdvertiseVideosSction2: '',
-  SidebarAdvertiseNameVideos2: ''
+  SidebarAdvertiseNameVideos2: '',
+  reviewLike1: '',
+  reviewLike2: '',
+  reviewLike3: '',
+  reviewLike4: '',
+  reviewDislike1: '',
+  reviewDislike2: '',
+  reviewDislike3: '',
+  reviewDislike4: '',
+  applyNowLink: '',
+  brochureLink: '',
+  sidebarAdvertiseNameVideos1: '',
+  sidebarAdvertiseVideosSction1: '',
+  sidebarAdvertiseVideosSction2: '',
+  sidebarAdvertiseNameVideos2: ''
 };
 
 export default Review;

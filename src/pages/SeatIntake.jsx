@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from "react";
 import PropTypes from 'prop-types';
 
-const SeatIntakeTable = ({ courses, CollegeName }) => {
+const SeatIntakeTable = (props) => {
+  // Support both direct props and collegeData prop structure
+  const collegeData = props.collegeData || props;
+  const courses = collegeData.courses || collegeData.Courses;
+  const CollegeName = collegeData.CollegeName || collegeData.name;
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedQuota, setSelectedQuota] = useState("");
   const [selectedCourse, setSelectedCourse] = useState("");
@@ -219,6 +223,8 @@ const SeatIntakeTable = ({ courses, CollegeName }) => {
 };
 
 SeatIntakeTable.propTypes = {
+  collegeData: PropTypes.object,
+  // Direct props for backward compatibility
   courses: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.string),
     PropTypes.arrayOf(PropTypes.shape({
@@ -229,12 +235,25 @@ SeatIntakeTable.propTypes = {
       })).isRequired
     }))
   ]),
-  CollegeName: PropTypes.string
+  Courses: PropTypes.oneOfType([
+    PropTypes.arrayOf(PropTypes.string),
+    PropTypes.arrayOf(PropTypes.shape({
+      name: PropTypes.string.isRequired,
+      quotas: PropTypes.arrayOf(PropTypes.shape({
+        quotaType: PropTypes.string.isRequired,
+        seats: PropTypes.number.isRequired
+      })).isRequired
+    }))
+  ]),
+  CollegeName: PropTypes.string,
+  name: PropTypes.string
 };
 
 SeatIntakeTable.defaultProps = {
   courses: [],
-  CollegeName: "College"
+  Courses: [],
+  CollegeName: "College",
+  name: "College"
 };
 
 export default SeatIntakeTable;

@@ -1,31 +1,21 @@
-import React, { useState } from 'react';
-import Sidebar from './Sidebar'; // Adjust the path as necessary
+import PropTypes from 'prop-types';
+import CustomSidebar from './CustomSidebar';
 
 const Facilities = (props) => {
-  const [showMoreLikes, setShowMoreLikes] = useState(false);
-  const [showMoreDislikes, setShowMoreDislikes] = useState(false);
-
-  const additionalLikes = [
-    "Improved flexibility for learning at my own pace",
-    "Access to a wider variety of online resources",
-  ];
-
-  const additionalDislikes = [
-    "Lack of immediate feedback from instructors",
-    "Difficulty in building in-person relationships",
-  ];
+  // Support both direct props and collegeData prop
+  const collegeData = props.collegeData || props;
 
   return (
-    <div className="flex flex-col lg:flex-row p-4 lg:p-8">
+    <div className="flex flex-col lg:flex-row p-4 space-y-8 lg:space-y-0 lg:space-x-4">
       {/* Main Facilities Section */}
-      <div className="w-full lg:w-2/3 pr-0 lg:pr-4 mb-6 lg:mb-0">
+      <div className="lg:w-2/3 space-y-8">
         {/* Title Section */}
         <div className="bg-white p-6 rounded-lg shadow-md border border-gray-100 mb-8">
           <h2 className="text-2xl font-bold text-gray-800 border-b-2 border-[#ab0c2f] pb-2 inline-block mb-6">
-            {props.CollegeName} Campus
+            {collegeData.CollegeName || collegeData.name} Campus
           </h2>
           <p className="text-gray-700 leading-relaxed">
-            {props.CollegeFacilitiesInfo}
+            {collegeData.CollegeFacilitiesInfo || collegeData.collegeFacilitiesInfo}
           </p>
         </div>
 
@@ -35,168 +25,174 @@ const Facilities = (props) => {
             Campus Highlights
           </h2>
           <p className="text-gray-700 leading-relaxed mb-4">
-            {props.collegeHighlights}
+            {collegeData.collegeHighlights}
           </p>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
-            {props.CampusFacility1 && (
+            {(collegeData.CampusFacility1 || collegeData.campusFacility1) && (
               <li className="flex items-start">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#ab0c2f] mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span className="text-gray-700">{props.CampusFacility1}</span>
+                <span className="text-gray-700">{collegeData.CampusFacility1 || collegeData.campusFacility1}</span>
               </li>
             )}
-            {props.CampusFacility2 && (
+            {(collegeData.CampusFacility2 || collegeData.campusFacility2) && (
               <li className="flex items-start">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#ab0c2f] mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span className="text-gray-700">{props.CampusFacility2}</span>
+                <span className="text-gray-700">{collegeData.CampusFacility2 || collegeData.campusFacility2}</span>
               </li>
             )}
-            {props.CampusFacility3 && (
+            {(collegeData.CampusFacility3 || collegeData.campusFacility3) && (
               <li className="flex items-start">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#ab0c2f] mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span className="text-gray-700">{props.CampusFacility3}</span>
+                <span className="text-gray-700">{collegeData.CampusFacility3 || collegeData.campusFacility3}</span>
               </li>
             )}
-            {props.CampusFacility4 && (
+            {(collegeData.CampusFacility4 || collegeData.campusFacility4) && (
               <li className="flex items-start">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#ab0c2f] mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span className="text-gray-700">{props.CampusFacility4}</span>
+                <span className="text-gray-700">{collegeData.CampusFacility4 || collegeData.campusFacility4}</span>
               </li>
             )}
-            {props.CampusFacility5 && (
+            {(collegeData.CampusFacility5 || collegeData.campusFacility5) && (
               <li className="flex items-start">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#ab0c2f] mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span className="text-gray-700">{props.CampusFacility5}</span>
+                <span className="text-gray-700">{collegeData.CampusFacility5 || collegeData.campusFacility5}</span>
               </li>
             )}
-            {props.CampusFacility6 && (
+            {(collegeData.CampusFacility6 || collegeData.campusFacility6) && (
               <li className="flex items-start">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#ab0c2f] mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span className="text-gray-700">{props.CampusFacility6}</span>
+                <span className="text-gray-700">{collegeData.CampusFacility6 || collegeData.campusFacility6}</span>
               </li>
             )}
-            {props.CampusFacility7 && (
+            {(collegeData.CampusFacility7 || collegeData.campusFacility7) && (
               <li className="flex items-start">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#ab0c2f] mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span className="text-gray-700">{props.CampusFacility7}</span>
+                <span className="text-gray-700">{collegeData.CampusFacility7 || collegeData.campusFacility7}</span>
               </li>
             )}
           </ul>
         </div>
 
         {/* Image Sections */}
-        {props.CampusFacility1 && props.CampusFacility1PhotoURL && (
+        {(collegeData.CampusFacility1 || collegeData.campusFacility1) && 
+         (collegeData.CampusFacility1PhotoURL || collegeData.campusFacility1PhotoURL) && (
           <div className="bg-white rounded-lg shadow-md border border-gray-100 overflow-hidden mb-8">
             <div className="relative">
               <img
-                src={props.CampusFacility1PhotoURL}
-                alt={props.CampusFacility1}
+                src={collegeData.CampusFacility1PhotoURL || collegeData.campusFacility1PhotoURL}
+                alt={collegeData.CampusFacility1 || collegeData.campusFacility1}
                 className="w-full h-64 object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
               <h3 className="absolute bottom-0 left-0 w-full text-white text-xl font-bold p-4">
-                {props.CampusFacility1}
+                {collegeData.CampusFacility1 || collegeData.campusFacility1}
               </h3>
             </div>
             <div className="p-6">
               <p className="text-gray-700 leading-relaxed">
-                {props.CampusFacility1Paragraph}
+                {collegeData.CampusFacility1Paragraph || collegeData.campusFacility1Paragraph}
               </p>
             </div>
           </div>
         )}
 
-        {props.CampusFacility2 && props.CampusFacility2PhotoURL && (
+        {(collegeData.CampusFacility2 || collegeData.campusFacility2) && 
+         (collegeData.CampusFacility2PhotoURL || collegeData.campusFacility2PhotoURL) && (
           <div className="bg-white rounded-lg shadow-md border border-gray-100 overflow-hidden mb-8">
             <div className="relative">
               <img
-                src={props.CampusFacility2PhotoURL}
-                alt={props.CampusFacility2}
+                src={collegeData.CampusFacility2PhotoURL || collegeData.campusFacility2PhotoURL}
+                alt={collegeData.CampusFacility2 || collegeData.campusFacility2}
                 className="w-full h-64 object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
               <h3 className="absolute bottom-0 left-0 w-full text-white text-xl font-bold p-4">
-                {props.CampusFacility2}
+                {collegeData.CampusFacility2 || collegeData.campusFacility2}
               </h3>
             </div>
             <div className="p-6">
               <p className="text-gray-700 leading-relaxed">
-                {props.CampusFacility2Paragraph}
+                {collegeData.CampusFacility2Paragraph || collegeData.campusFacility2Paragraph}
               </p>
             </div>
           </div>
         )}
 
-        {props.CampusFacility3 && props.CampusFacility3PhotoURL && (
+        {(collegeData.CampusFacility3 || collegeData.campusFacility3) && 
+         (collegeData.CampusFacility3PhotoURL || collegeData.campusFacility3PhotoURL) && (
           <div className="bg-white rounded-lg shadow-md border border-gray-100 overflow-hidden mb-8">
             <div className="relative">
               <img
-                src={props.CampusFacility3PhotoURL}
-                alt={props.CampusFacility3}
+                src={collegeData.CampusFacility3PhotoURL || collegeData.campusFacility3PhotoURL}
+                alt={collegeData.CampusFacility3 || collegeData.campusFacility3}
                 className="w-full h-64 object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
               <h3 className="absolute bottom-0 left-0 w-full text-white text-xl font-bold p-4">
-                {props.CampusFacility3}
+                {collegeData.CampusFacility3 || collegeData.campusFacility3}
               </h3>
             </div>
             <div className="p-6">
               <p className="text-gray-700 leading-relaxed">
-                {props.CampusFacility3Paragraph}
+                {collegeData.CampusFacility3Paragraph || collegeData.campusFacility3Paragraph}
               </p>
             </div>
           </div>
         )}
-        {props.CampusFacility4 && props.CampusFacility4PhotoURL && (
+        
+        {(collegeData.CampusFacility4 || collegeData.campusFacility4) && 
+         (collegeData.CampusFacility4PhotoURL || collegeData.campusFacility4PhotoURL) && (
           <div className="bg-white rounded-lg shadow-md border border-gray-100 overflow-hidden mb-8">
             <div className="relative">
               <img
-                src={props.CampusFacility4PhotoURL}
-                alt={props.CampusFacility4}
+                src={collegeData.CampusFacility4PhotoURL || collegeData.campusFacility4PhotoURL}
+                alt={collegeData.CampusFacility4 || collegeData.campusFacility4}
                 className="w-full h-64 object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
               <h3 className="absolute bottom-0 left-0 w-full text-white text-xl font-bold p-4">
-                {props.CampusFacility4}
+                {collegeData.CampusFacility4 || collegeData.campusFacility4}
               </h3>
             </div>
             <div className="p-6">
               <p className="text-gray-700 leading-relaxed">
-                {props.CampusFacility4Paragraph}
+                {collegeData.CampusFacility4Paragraph || collegeData.campusFacility4Paragraph}
               </p>
             </div>
           </div>
         )}
 
-        {props.CampusFacility5 && props.CampusFacility5PhotoURL && (
+        {(collegeData.CampusFacility5 || collegeData.campusFacility5) && 
+         (collegeData.CampusFacility5PhotoURL || collegeData.campusFacility5PhotoURL) && (
           <div className="bg-white rounded-lg shadow-md border border-gray-100 overflow-hidden mb-8">
             <div className="relative">
               <img
-                src={props.CampusFacility5PhotoURL}
-                alt={props.CampusFacility5}
+                src={collegeData.CampusFacility5PhotoURL || collegeData.campusFacility5PhotoURL}
+                alt={collegeData.CampusFacility5 || collegeData.campusFacility5}
                 className="w-full h-64 object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
               <h3 className="absolute bottom-0 left-0 w-full text-white text-xl font-bold p-4">
-                {props.CampusFacility5}
+                {collegeData.CampusFacility5 || collegeData.campusFacility5}
               </h3>
             </div>
             <div className="p-6">
               <p className="text-gray-700 leading-relaxed">
-                {props.CampusFacility5Paragraph || props.CampusFacility6Paragraph}
+                {collegeData.CampusFacility5Paragraph || collegeData.campusFacility5Paragraph}
               </p>
             </div>
           </div>
@@ -205,53 +201,53 @@ const Facilities = (props) => {
         {/* Hostel Section */}
         <div className="bg-white p-6 rounded-lg shadow-md border border-gray-100 mb-8">
           <h2 className="text-xl font-semibold mb-4 text-gray-800 border-l-4 border-[#ab0c2f] pl-3">
-            {props.CollegeName} Hostel Facilities
+            {collegeData.CollegeName || collegeData.name} Hostel Facilities
           </h2>
           <p className="text-gray-700 leading-relaxed mb-6">
-            {props.HostelParagraph}
+            {collegeData.HostelParagraph || collegeData.hostelParagraph}
           </p>
           
           <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
             <h3 className="text-lg font-medium text-gray-800 mb-4">Available Amenities</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {props.CollegeHostelFacility1 && (
+              {(collegeData.CollegeHostelFacility1 || collegeData.collegeHostelFacility1) && (
                 <div className="flex items-center p-3 bg-white rounded-lg border border-gray-200 shadow-sm">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-3 text-[#ab0c2f]" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
-                  <span className="text-gray-700">{props.CollegeHostelFacility1}</span>
+                  <span className="text-gray-700">{collegeData.CollegeHostelFacility1 || collegeData.collegeHostelFacility1}</span>
                 </div>
               )}
-              {props.CollegeHostelFacility2 && (
+              {(collegeData.CollegeHostelFacility2 || collegeData.collegeHostelFacility2) && (
                 <div className="flex items-center p-3 bg-white rounded-lg border border-gray-200 shadow-sm">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-3 text-[#ab0c2f]" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
-                  <span className="text-gray-700">{props.CollegeHostelFacility2}</span>
+                  <span className="text-gray-700">{collegeData.CollegeHostelFacility2 || collegeData.collegeHostelFacility2}</span>
                 </div>
               )}
-              {props.CollegeHostelFacility3 && (
+              {(collegeData.CollegeHostelFacility3 || collegeData.collegeHostelFacility3) && (
                 <div className="flex items-center p-3 bg-white rounded-lg border border-gray-200 shadow-sm">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-3 text-[#ab0c2f]" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
-                  <span className="text-gray-700">{props.CollegeHostelFacility3}</span>
+                  <span className="text-gray-700">{collegeData.CollegeHostelFacility3 || collegeData.collegeHostelFacility3}</span>
                 </div>
               )}
-              {props.CollegeHostelFacility4 && (
+              {(collegeData.CollegeHostelFacility4 || collegeData.collegeHostelFacility4) && (
                 <div className="flex items-center p-3 bg-white rounded-lg border border-gray-200 shadow-sm">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-3 text-[#ab0c2f]" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
-                  <span className="text-gray-700">{props.CollegeHostelFacility4}</span>
+                  <span className="text-gray-700">{collegeData.CollegeHostelFacility4 || collegeData.collegeHostelFacility4}</span>
                 </div>
               )}
-              {props.CollegeHostelFacility5 && (
+              {(collegeData.CollegeHostelFacility5 || collegeData.collegeHostelFacility5) && (
                 <div className="flex items-center p-3 bg-white rounded-lg border border-gray-200 shadow-sm">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-3 text-[#ab0c2f]" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
-                  <span className="text-gray-700">{props.CollegeHostelFacility5}</span>
+                  <span className="text-gray-700">{collegeData.CollegeHostelFacility5 || collegeData.collegeHostelFacility5}</span>
                 </div>
               )}
             </div>
@@ -261,7 +257,7 @@ const Facilities = (props) => {
         {/* Hostel Fee Section */}
         <div className="bg-white p-6 rounded-lg shadow-md border border-gray-100 mb-8">
           <h3 className="text-xl font-semibold mb-4 text-gray-800 border-l-4 border-[#ab0c2f] pl-3">
-            {props.CollegeName} Hostel Fee Structure
+            {collegeData.CollegeName || collegeData.name} Hostel Fee Structure
           </h3>
 
           <div className="flex flex-col md:flex-row items-start gap-6 mb-6">
@@ -278,7 +274,7 @@ const Facilities = (props) => {
                 <p className="text-gray-700 leading-relaxed">
                   The hostel fee is added to the total course fee of{" "}
                   <span className="font-medium text-[#ab0c2f]">
-                    {props.CollegeName}
+                    {collegeData.CollegeName || collegeData.name}
                   </span>
                   . Candidates can refer to the details provided here.
                 </p>
@@ -287,7 +283,8 @@ const Facilities = (props) => {
             
             <div className="w-full md:w-2/3">
               {/* Conditional Rendering for Hostel Fee Table */}
-              {props.CollegeCautionFees || props.totalhostelfee ? (
+              {(collegeData.CollegeCautionFees || collegeData.collegeCautionFees || 
+                collegeData.totalhostelfee || collegeData.totalHostelFee) ? (
                 <div className="overflow-hidden bg-white rounded-lg shadow-sm border border-gray-200">
                   <table className="min-w-full divide-y divide-gray-200">
                     <thead className="bg-gray-50">
@@ -297,22 +294,22 @@ const Facilities = (props) => {
                       </tr>
                     </thead>
                     <tbody className="bg-white divide-y divide-gray-200">
-                      {props.CollegeCautionFees && (
+                      {(collegeData.CollegeCautionFees || collegeData.collegeCautionFees) && (
                         <tr className="hover:bg-gray-50">
                           <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800">Caution Deposit</td>
                           <td className="px-6 py-4 whitespace-nowrap">
                             <span className="px-3 py-1 inline-flex text-sm leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
-                              {props.CollegeCautionFees}
+                              {collegeData.CollegeCautionFees || collegeData.collegeCautionFees}
                             </span>
                           </td>
                         </tr>
                       )}
-                      {props.totalhostelfee && (
+                      {(collegeData.totalhostelfee || collegeData.totalHostelFee) && (
                         <tr className="hover:bg-gray-50">
                           <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800">Total Hostel Fee</td>
                           <td className="px-6 py-4 whitespace-nowrap">
                             <span className="px-3 py-1 inline-flex text-sm leading-5 font-semibold rounded-full bg-green-100 text-green-800">
-                              {props.totalhostelfee}
+                              {collegeData.totalhostelfee || collegeData.totalHostelFee}
                             </span>
                           </td>
                         </tr>
@@ -349,16 +346,91 @@ const Facilities = (props) => {
       </div>
 
       {/* Sidebar Section */}
-      <Sidebar
-        applynowlink={props.applynowlink}
-        brochurelink={props.brochurelink}
-        SidebarAdvertiseNameVideos1={props.SidebarAdvertiseNameVideos1}
-        SidebarAdvertiseVideosSction1={props.SidebarAdvertiseVideosSction1}
-        SidebarAdvertiseVideosSction2={props.SidebarAdvertiseNameVideos2}
-        SidebarAdvertiseNameVideos2={props.SidebarAdvertiseVideosSction2}
-      />
+      <div className="lg:w-1/3 w-full">
+        <CustomSidebar
+          applynowlink={collegeData.applynowlink || collegeData.applyNowLink}
+          brochurelink={collegeData.brochurelink || collegeData.brochureLink}
+          SidebarAdvertiseNameVideos1={collegeData.SidebarAdvertiseNameVideos1 || collegeData.sidebarAdvertiseNameVideos1}
+          SidebarAdvertiseVideosSction1={collegeData.SidebarAdvertiseVideosSction1 || collegeData.sidebarAdvertiseVideosSction1}
+          SidebarAdvertiseNameVideos2={collegeData.SidebarAdvertiseNameVideos2 || collegeData.sidebarAdvertiseNameVideos2}
+          SidebarAdvertiseVideosSction2={collegeData.SidebarAdvertiseVideosSction2 || collegeData.sidebarAdvertiseVideosSction2}
+        />
+      </div>
     </div>
   );
+};
+
+// PropTypes validation
+Facilities.propTypes = {
+  collegeData: PropTypes.object,
+  // Direct props for backward compatibility
+  CollegeName: PropTypes.string,
+  name: PropTypes.string,
+  CollegeFacilitiesInfo: PropTypes.string,
+  collegeFacilitiesInfo: PropTypes.string,
+  collegeHighlights: PropTypes.string,
+  CampusFacility1: PropTypes.string,
+  campusFacility1: PropTypes.string,
+  CampusFacility2: PropTypes.string,
+  campusFacility2: PropTypes.string,
+  CampusFacility3: PropTypes.string,
+  campusFacility3: PropTypes.string,
+  CampusFacility4: PropTypes.string,
+  campusFacility4: PropTypes.string,
+  CampusFacility5: PropTypes.string,
+  campusFacility5: PropTypes.string,
+  CampusFacility6: PropTypes.string,
+  campusFacility6: PropTypes.string,
+  CampusFacility7: PropTypes.string,
+  campusFacility7: PropTypes.string,
+  CampusFacility1PhotoURL: PropTypes.string,
+  campusFacility1PhotoURL: PropTypes.string,
+  CampusFacility2PhotoURL: PropTypes.string,
+  campusFacility2PhotoURL: PropTypes.string,
+  CampusFacility3PhotoURL: PropTypes.string,
+  campusFacility3PhotoURL: PropTypes.string,
+  CampusFacility4PhotoURL: PropTypes.string,
+  campusFacility4PhotoURL: PropTypes.string,
+  CampusFacility5PhotoURL: PropTypes.string,
+  campusFacility5PhotoURL: PropTypes.string,
+  CampusFacility1Paragraph: PropTypes.string,
+  campusFacility1Paragraph: PropTypes.string,
+  CampusFacility2Paragraph: PropTypes.string,
+  campusFacility2Paragraph: PropTypes.string,
+  CampusFacility3Paragraph: PropTypes.string,
+  campusFacility3Paragraph: PropTypes.string,
+  CampusFacility4Paragraph: PropTypes.string,
+  campusFacility4Paragraph: PropTypes.string,
+  CampusFacility5Paragraph: PropTypes.string,
+  campusFacility5Paragraph: PropTypes.string,
+  HostelParagraph: PropTypes.string,
+  hostelParagraph: PropTypes.string,
+  CollegeHostelFacility1: PropTypes.string,
+  collegeHostelFacility1: PropTypes.string,
+  CollegeHostelFacility2: PropTypes.string,
+  collegeHostelFacility2: PropTypes.string,
+  CollegeHostelFacility3: PropTypes.string,
+  collegeHostelFacility3: PropTypes.string,
+  CollegeHostelFacility4: PropTypes.string,
+  collegeHostelFacility4: PropTypes.string,
+  CollegeHostelFacility5: PropTypes.string,
+  collegeHostelFacility5: PropTypes.string,
+  CollegeCautionFees: PropTypes.string,
+  collegeCautionFees: PropTypes.string,
+  totalhostelfee: PropTypes.string,
+  totalHostelFee: PropTypes.string,
+  applynowlink: PropTypes.string,
+  applyNowLink: PropTypes.string,
+  brochurelink: PropTypes.string,
+  brochureLink: PropTypes.string,
+  SidebarAdvertiseNameVideos1: PropTypes.string,
+  sidebarAdvertiseNameVideos1: PropTypes.string,
+  SidebarAdvertiseVideosSction1: PropTypes.string,
+  sidebarAdvertiseVideosSction1: PropTypes.string,
+  SidebarAdvertiseNameVideos2: PropTypes.string,
+  sidebarAdvertiseNameVideos2: PropTypes.string,
+  SidebarAdvertiseVideosSction2: PropTypes.string,
+  sidebarAdvertiseVideosSction2: PropTypes.string
 };
 
 export default Facilities;
