@@ -14,7 +14,7 @@ const AuthSuccess = () => {
       console.log("Token", accessToken);
 
       if (accessToken) {
-        localStorage.setItem("accessToken", accessToken);
+        localStorage.setItem("token", accessToken);
         try {
           const res = await axios.get("http://localhost:5000/api/v1/auth/me", {
             headers: {
@@ -27,6 +27,7 @@ const AuthSuccess = () => {
           }
         } catch (error) {
           console.error("Error fetching user:", error);
+          navigate("/login");
         }
       }
     };
