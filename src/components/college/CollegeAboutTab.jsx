@@ -359,7 +359,7 @@ const CollegeAboutTab = ({ collegeData }) => {
           
           {/* Reviews */}
           <div onClick={() => {
-              const event = new CustomEvent('tabChange', { detail: { tab: 'review' } });
+              const event = new CustomEvent('tabChange', { detail: { tab: 'reviews' } });
               window.dispatchEvent(event);
             }}
             className="group relative block h-40 overflow-hidden rounded-lg shadow hover:shadow-lg transition-all duration-300 transform hover:scale-[1.02] cursor-pointer">

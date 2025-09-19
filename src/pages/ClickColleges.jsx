@@ -52,6 +52,26 @@ const CollegeContent = () => {
   React.useEffect(() => {
     window.location.hash = activeTab;
   }, [activeTab]);
+  
+  // Handle custom tab change events from components
+  React.useEffect(() => {
+    const handleTabChange = (event) => {
+      if (event.detail && event.detail.tab) {
+        setActiveTab(event.detail.tab);
+        // Scroll to the top of the tab content area
+        setTimeout(() => {
+          const scrollTarget = document.getElementById('tab-content-scroll-target');
+          if (scrollTarget) {
+            // Scroll to the target element
+            scrollTarget.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 100); // Small delay to ensure the DOM has updated
+      }
+    };
+    
+    window.addEventListener('tabChange', handleTabChange);
+    return () => window.removeEventListener('tabChange', handleTabChange);
+  }, []);
 
   // Show loading state
   if (isLoading) {
@@ -176,6 +196,7 @@ const CollegeContent = () => {
       <div className="container mx-auto px-4 py-6">
         <CollegeHeader collegeData={collegeData} />
         <CollegeTabs activeTab={activeTab} setActiveTab={setActiveTab} />
+        <div id="tab-content-scroll-target"></div>
         {renderTabContent()}
       </div>
     </>

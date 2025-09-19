@@ -10,6 +10,7 @@ import MetaHeader from '../../pages/MetaHeader';
 import Department from '../../pages/Department';
 import Facilities from '../../pages/Facilities';
 import Scholarship from '../../pages/Scholarship';
+import Review from '../../pages/Review';
 
 // Main college content component
 const CollegeMainContent = () => {
@@ -33,7 +34,7 @@ const CollegeMainContent = () => {
   // Handle tab change from URL hash
   useEffect(() => {
     const hash = window.location.hash.replace('#', '');
-    if (hash && ['about', 'courses', 'cutoff', 'ranking', 'placement', 'facilities', 'scholarship', 'review', 'faq', 'department', 'seat-intake'].includes(hash)) {
+    if (hash && ['about', 'courses', 'cutoff', 'ranking', 'placement', 'facilities', 'scholarship', 'reviews', 'faq', 'department', 'seat-intake'].includes(hash)) {
       setActiveTab(hash);
     }
   }, []);
@@ -116,6 +117,8 @@ const CollegeMainContent = () => {
         return <Facilities collegeData={collegeData} />;
       case 'scholarship':
         return <Scholarship collegeData={collegeData} />;
+      case 'reviews':
+        return <Review collegeData={collegeData} />;
       // Other tab cases will be added as we create those components
       default:
         return <CollegeAboutTab collegeData={collegeData} />;
