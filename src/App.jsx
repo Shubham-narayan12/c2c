@@ -34,6 +34,7 @@ function App() {
           <Route path="/college/:category" element={<CollegesPage />} />
           <Route path="/college/:category/:collegeName" element={<ClickCollege />} />
           <Route path="/college/:category/:collegeName/:subroute" element={<ClickCollege />} />
+        
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

@@ -1,15 +1,17 @@
 import React from "react";
+import PropTypes from 'prop-types';
 
-const CourseandFee = ({ CollegeName, courses }) => {
+const CourseandFee = ({ collegeData }) => {
+  const collegeName = collegeData?.CollegeName || collegeData?.name || "College";
+  const courses = collegeData?.courses || [];
+
   return (
     <div className="mt-8">
       {/* Table Section */}
       <div className="bg-white shadow-lg rounded-lg overflow-hidden border border-gray-200">
         <div className="bg-gradient-to-r from-[#ab0c2f] to-[#cc0e38] p-4">
           <h2 className="text-xl font-bold text-white">
-            {CollegeName
-              ? `${CollegeName} Fees & Eligibility`
-              : "College Fees & Eligibility"}
+            {`${collegeName} Fees & Eligibility`}
           </h2>
           <p className="text-gray-100 text-sm mt-1">
             Comprehensive details about courses offered and their fee structure
@@ -61,6 +63,22 @@ const CourseandFee = ({ CollegeName, courses }) => {
       </div>
     </div>
   );
+};
+
+CourseandFee.propTypes = {
+  collegeData: PropTypes.shape({
+    CollegeName: PropTypes.string,
+    name: PropTypes.string,
+    courses: PropTypes.arrayOf(
+      PropTypes.shape({
+        name: PropTypes.string,
+        fee: PropTypes.string,
+        nriFee: PropTypes.string,
+        eligibility: PropTypes.string,
+        applicationDeadline: PropTypes.string
+      })
+    )
+  })
 };
 
 export default CourseandFee;
