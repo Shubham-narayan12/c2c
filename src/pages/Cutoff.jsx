@@ -5,12 +5,30 @@ import Sidebar from "./Sidebar";
 const Cutoff = (props) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedQuota, setSelectedQuota] = useState("");
-  const [selectedCourse, setSelectedCourse] = useState(""); // New state for selected course
+  const [localSelectedCourse, setLocalSelectedCourse] = useState(""); // For internal state
   const itemsPerPage = 5;
 
   // Extract data from props or collegeData prop
   const collegeData = props.collegeData || props;
-  const courses = collegeData?.courses || [];
+  // Use the selected category from parent if available, otherwise use local state
+  const selectedCategory = props.selectedCategory || localSelectedCourse;
+  
+  // Get courses based on the selected category if applicable
+  const getCoursesByCategory = () => {
+    const allCourses = collegeData?.courses || [];
+    
+    if (!selectedCategory || !collegeData.courseCategories) {
+      return allCourses;
+    }
+    
+    // If your data structure has a way to associate courses with categories,
+    // filter by that. This is a placeholder implementation.
+    return allCourses.filter(course => 
+      course.category === selectedCategory || !course.category
+    );
+  };
+  
+  const courses = getCoursesByCategory();
   const isDataAvailable = courses && courses.length > 0;
 
   const allQuotas =
@@ -34,14 +52,12 @@ const Cutoff = (props) => {
   // Filter based on selected quota and course
   const filteredRows = rows.filter((row) => {
     const isQuotaMatch = selectedQuota ? row.quotaType === selectedQuota : true;
-    const isCourseMatch = selectedCourse
-      ? row.courseName === selectedCourse
-      : true;
+    const isCategoryMatch = true; // The category filtering is already done in getCoursesByCategory()
 
     // Ensure that rows with missing or empty course names are excluded
     const isValidCourseName = row.courseName && row.courseName.trim() !== "";
 
-    return isQuotaMatch && isCourseMatch && isValidCourseName;
+    return isQuotaMatch && isCategoryMatch && isValidCourseName;
   });
 
   const totalPages = Math.ceil(filteredRows.length / itemsPerPage);
@@ -60,8 +76,10 @@ const Cutoff = (props) => {
     setCurrentPage(1);
   };
 
+  // Note: We're still using localSelectedCourse for internal state,
+  // but it now represents a selected course within the already filtered by-category data
   const handleCourseChange = (event) => {
-    setSelectedCourse(event.target.value);
+    setLocalSelectedCourse(event.target.value);
     setCurrentPage(1);
   };
 
@@ -103,7 +121,7 @@ const Cutoff = (props) => {
                 </label>
                 <select
                   className="block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring focus:ring-[#ab0c2f]"
-                  value={selectedCourse}
+                  value={localSelectedCourse}
                   onChange={handleCourseChange}
                 >
                   <option value="">All Courses</option>
@@ -245,6 +263,7 @@ const Cutoff = (props) => {
 
 Cutoff.propTypes = {
   collegeData: PropTypes.object,
+  selectedCategory: PropTypes.string,
   courses: PropTypes.array,
   CutoffParagraph1: PropTypes.string,
   CutoffTopic: PropTypes.string,

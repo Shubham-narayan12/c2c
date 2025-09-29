@@ -169,6 +169,7 @@ const Ranking = (props) => {
 
 Ranking.propTypes = {
   collegeData: PropTypes.object,
+  selectedCategory: PropTypes.string,
   CollegeName: PropTypes.string,
   RankingYear: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   RankingInfo: PropTypes.string,
