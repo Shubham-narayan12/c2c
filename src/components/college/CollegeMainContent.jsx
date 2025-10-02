@@ -9,6 +9,7 @@ import NotFound from '../../pages/NotFound';
 import MetaHeader from '../../pages/MetaHeader';
 import Department from '../../pages/Department';
 import Facilities from '../../pages/Facilities';
+import CourseAndFee from '../../pages/CourseAndFee';
 import Scholarship from '../../pages/Scholarship';
 import Review from '../../pages/Review';
 
@@ -111,6 +112,8 @@ const CollegeMainContent = () => {
     switch (activeTab) {
       case 'about':
         return <CollegeAboutTab collegeData={collegeData} />;
+      case 'courses':
+        return <CourseAndFee collegeData={collegeData} />;
       case 'department':
         return <Department collegeData={collegeData} />;
       case 'facilities':

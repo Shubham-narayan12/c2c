@@ -5,6 +5,7 @@ import useCollegeData from "../components/college/useCollegeData";
 import CollegeHeader from "../components/college/CollegeHeader";
 import CollegeTabs from "../components/college/CollegeTabs";
 import CollegeAboutTab from "../components/college/CollegeAboutTab";
+import CourseSelector from "../components/college/CourseSelector";
 import Review from "./Review";
 import CourseandFee from "./CourseAndFee";
 import Placement from "./Placement";
@@ -16,6 +17,7 @@ import Facilities from "./Facilities";
 import Cutoff from "./Cutoff";
 import FAQ from "./FAQ";
 import SeatIntakeTable from "./SeatIntake";
+import { extractCourseCategories, filterCoursesByCategory } from "../utils/courseCategoryHelper";
 
 const ClickColleges = () => {
   // Extract only the slug parameter which is used for API calls
@@ -32,6 +34,7 @@ const CollegeContent = () => {
   const { collegeData, isLoading, error } = useCollegeData();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = React.useState('info');
+  const [selectedCategory, setSelectedCategory] = React.useState('');
   
   // Log college data for debugging
   React.useEffect(() => {
@@ -40,17 +43,30 @@ const CollegeContent = () => {
     }
   }, [collegeData]);
   
-  // Handle tab change from URL hash
+  // Handle tab change from URL hash - now listens for hash changes
   React.useEffect(() => {
-    const hash = window.location.hash.replace('#', '');
-    if (hash && ['info', 'courses', 'cutoff', 'ranking', 'placement', 'facilities', 'scholarship', 'reviews', 'faq', 'department', 'seat-intake'].includes(hash)) {
-      setActiveTab(hash);
-    }
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && ['info', 'courses', 'cutoff', 'ranking', 'placement', 'facilities', 'scholarship', 'reviews', 'faq', 'department', 'seat-intake'].includes(hash)) {
+        console.log("Setting active tab from hash:", hash);
+        setActiveTab(hash);
+      }
+    };
+    
+    // Initialize on mount
+    handleHashChange();
+    
+    // Listen for hash changes (mobile navigation can change the hash)
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
   // Update URL hash when tab changes
   React.useEffect(() => {
-    window.location.hash = activeTab;
+    if (window.location.hash.replace('#', '') !== activeTab) {
+      console.log("Updating hash to match active tab:", activeTab);
+      window.location.hash = activeTab;
+    }
   }, [activeTab]);
   
   // Handle custom tab change events from components
@@ -72,6 +88,25 @@ const CollegeContent = () => {
     window.addEventListener('tabChange', handleTabChange);
     return () => window.removeEventListener('tabChange', handleTabChange);
   }, []);
+  
+  // Listen for category changes from CourseAndFee component to keep in sync
+  React.useEffect(() => {
+    const handleCoursesCategoryChange = (event) => {
+      if (event.detail !== undefined) {
+        // Handle both empty string (All Categories) and specific categories
+        console.log(`Syncing category from courses tab: ${event.detail.category === "" ? "All Categories" : event.detail.category}`);
+        setSelectedCategory(event.detail.category);
+      }
+    };
+    
+    document.addEventListener('coursesCategoryChange', handleCoursesCategoryChange);
+    return () => document.removeEventListener('coursesCategoryChange', handleCoursesCategoryChange);
+  }, []);
+  
+  // Handle course category selection change
+  const handleCategoryChange = (category) => {
+    setSelectedCategory(category);
+  };
 
   // Show loading state
   if (isLoading) {
@@ -146,32 +181,100 @@ const CollegeContent = () => {
 
   // Render appropriate tab content based on activeTab
   const renderTabContent = () => {
-    switch (activeTab) {
-      case 'info':
-        return <CollegeAboutTab collegeData={collegeData} />;
-      case 'courses':
-        return <CourseandFee collegeData={collegeData} />;
-      case 'cutoff':
-        return <Cutoff collegeData={collegeData} />;
-      case 'ranking':
-        return <Ranking collegeData={collegeData} />;
-      case 'placement':
-        return <Placement collegeData={collegeData} />;
-      case 'facilities':
-        return <Facilities collegeData={collegeData} />;
-      case 'scholarship':
-        return <Scholarship collegeData={collegeData} />;
-      case 'reviews':
-        return <Review collegeData={collegeData} />;
-      case 'faq':
-        return <FAQ collegeData={collegeData} />;
-      case 'department':
-        return <Department collegeData={collegeData} />;
-      case 'seat-intake':
-        return <SeatIntakeTable collegeData={collegeData} />;
-      default:
-        return <CollegeAboutTab collegeData={collegeData} />;
-    }
+    // Category selection is only needed for certain tabs
+    // Excluding 'courses' tab since it has its own course selector
+    const needsCategorySelection = ['cutoff', 'ranking', 'placement', 'seat-intake'].includes(activeTab);
+    
+    // Extract unique course categories from collegeData
+    const getCourseCategories = () => {
+      return extractCourseCategories(collegeData);
+    };
+    
+    const courseCategories = getCourseCategories();
+    
+    // Filter college data by selected category if needed
+    const getFilteredData = () => {
+      if (!collegeData.courses) {
+        return collegeData;
+      }
+      
+      // Handle empty string as "All Categories" - no filtering
+      if (selectedCategory === "") {
+        return {
+          ...collegeData,
+          selectedCategory: selectedCategory
+        };
+      }
+      
+      // If no category selected or empty string, return all courses
+      if (!selectedCategory) {
+        return collegeData;
+      }
+      
+      // Create a filtered version of the college data with filtered courses
+      const filteredCourses = filterCoursesByCategory(collegeData.courses, selectedCategory);
+      
+      const filteredData = {
+        ...collegeData,
+        courses: filteredCourses,
+        selectedCategory: selectedCategory
+      };
+      
+      return filteredData;
+    };
+    
+    const filteredData = getFilteredData();
+    
+    // Determine which component to render
+    const renderComponent = () => {
+      switch (activeTab) {
+        case 'info':
+          return <CollegeAboutTab collegeData={collegeData} />;
+        case 'courses':
+          // For courses tab, we pass all courses data but keep the selected category for synchronization
+          // This ensures all categories are always available in the dropdown
+          return <CourseandFee collegeData={{
+            ...collegeData,
+            allCourses: collegeData.courses, // Store the complete courses list
+            courses: selectedCategory ? filterCoursesByCategory(collegeData.courses, selectedCategory) : collegeData.courses,
+            selectedCategory: selectedCategory
+          }} selectedCategory={selectedCategory} />;
+        case 'cutoff':
+          return <Cutoff collegeData={filteredData} selectedCategory={selectedCategory} />;
+        case 'ranking':
+          return <Ranking collegeData={filteredData} selectedCategory={selectedCategory} />;
+        case 'placement':
+          return <Placement collegeData={filteredData} selectedCategory={selectedCategory} />;
+        case 'facilities':
+          return <Facilities collegeData={collegeData} />;
+        case 'scholarship':
+          return <Scholarship collegeData={collegeData} />;
+        case 'reviews':
+          return <Review collegeData={collegeData} />;
+        case 'faq':
+          return <FAQ collegeData={collegeData} />;
+        case 'department':
+          return <Department collegeData={collegeData} />;
+        case 'seat-intake':
+          return <SeatIntakeTable collegeData={filteredData} selectedCategory={selectedCategory} />;
+        default:
+          return <CollegeAboutTab collegeData={collegeData} />;
+      }
+    };
+    
+    return (
+      <>
+        {/* Show category selector only for tabs that need it and if there are multiple categories */}
+        {needsCategorySelection && courseCategories && courseCategories.length > 1 && (
+          <CourseSelector 
+            courseCategories={courseCategories} 
+            selectedCategory={selectedCategory} 
+            onCategoryChange={handleCategoryChange} 
+          />
+        )}
+        {renderComponent()}
+      </>
+    );
   };
 
   return (
