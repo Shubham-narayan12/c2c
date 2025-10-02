@@ -37,7 +37,7 @@ const Ranking = (props) => {
             </p>
           </div>
           <div className="flex flex-wrap gap-3 mt-4">
-            <span className="bg-blue-50 text-blue-700 text-xs px-3 py-1 rounded-full border border-blue-100 flex items-center">
+            <span className="bg-[#ab0c2f]/5 text-[#ab0c2f] text-xs px-3 py-1 rounded-full border border-[#ab0c2f]/20 flex items-center">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
               </svg>
@@ -65,7 +65,7 @@ const Ranking = (props) => {
         <div className="w-full md:w-3/4 pr-0 md:pr-4">
           {/* First Ranking Section */}
           <div className="bg-white shadow-lg rounded-xl overflow-hidden border border-gray-200 mb-6">
-            <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-5 relative">
+            <div className="bg-gradient-to-r from-[#ab0c2f] to-[#8a0a24] p-5 relative">
               <h3 className="text-lg md:text-xl font-bold text-white flex items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -73,7 +73,7 @@ const Ranking = (props) => {
                 {collegeData.RankingWeekRankingName || collegeData.rankingWeekRankingName || 'Weekly Rankings'}
               </h3>
               <div className="absolute top-0 right-0 h-full flex items-center mr-5">
-                <span className="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-blue-100 bg-blue-800 rounded">
+                <span className="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white bg-[#800920] rounded">
                   Top 100
                 </span>
               </div>
@@ -81,7 +81,7 @@ const Ranking = (props) => {
             
             <div className="p-6">
               <div className="flex items-start space-x-2 mb-4">
-                <div className="text-blue-500 mt-1">
+                <div className="text-[#ab0c2f] mt-1">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
                   </svg>
@@ -102,8 +102,8 @@ const Ranking = (props) => {
                         </th>
                         <th className="px-6 py-4 font-semibold text-sm uppercase tracking-wider border-b-2 border-gray-300">
                           <div className="flex items-center">
-                            <span className="text-blue-700 font-bold">2024</span>
-                            <span className="ml-2 px-2 py-0.5 bg-blue-100 text-blue-800 text-xs rounded">Current</span>
+                            <span className="text-[#ab0c2f] font-bold">2024</span>
+                            <span className="ml-2 px-2 py-0.5 bg-[#ab0c2f]/10 text-[#ab0c2f] text-xs rounded">Current</span>
                           </div>
                         </th>
                         <th className="px-6 py-4 font-semibold text-sm uppercase tracking-wider border-b-2 border-gray-300">2023</th>
@@ -116,7 +116,7 @@ const Ranking = (props) => {
                         <tr className="bg-white hover:bg-gray-50 transition-colors duration-200">
                           <td className="px-6 py-4 whitespace-nowrap font-medium text-gray-900">
                             <div className="flex items-center">
-                              <span className="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
+                              <span className="w-2 h-2 bg-[#ab0c2f] rounded-full mr-2"></span>
                               {collegeData.RankingWeekStream1 || collegeData.rankingWeekStream1}
                             </div>
                           </td>

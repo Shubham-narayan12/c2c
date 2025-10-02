@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import CustomSidebar from './CustomSidebar';
 
 const Scholarship = (props) => {
-  // Support both direct props and collegeData prop
+  // Support                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1 text-[#ab0c2f]" viewBox="0 0 20 20" fill="currentColor">both direct props and collegeData prop
   const collegeData = props.collegeData || props;
   
   // Check if scholarship data is available

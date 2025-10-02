@@ -1,10 +1,14 @@
 import axios from "axios";
 
+// Get the appropriate API base URL based on environment
+const apiBaseUrl = import.meta.env.DEV 
+  ? import.meta.env.VITE_LOCAL_API_BASE_URL || "http://localhost:5000/api/v1"
+  : import.meta.env.VITE_API_BASE_URL || "/api/v1";
+
 // Create an axios instance with our API configuration
 const axiosInstance = axios.create({
-  // When using Vite dev server proxy, use relative URL
-  // This will be proxied to http://localhost:5000/api/v1 by Vite's proxy
-  baseURL: "/api/v1",
+  // Use environment variable for baseURL
+  baseURL: apiBaseUrl,
   withCredentials: false,
   headers: {
     'Content-Type': 'application/json',
@@ -15,8 +19,7 @@ const axiosInstance = axios.create({
 });
 
 // Log configuration for debugging
-console.log("Axios instance configured with BASE URL:", "/api/v1", 
-  "(Will be proxied to backend server during development)");
+console.log("Axios instance configured with BASE URL:", apiBaseUrl);
 
 // Add request interceptor for authentication if needed
 axiosInstance.interceptors.request.use(

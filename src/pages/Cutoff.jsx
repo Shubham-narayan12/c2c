@@ -89,7 +89,7 @@ const Cutoff = (props) => {
         <h2 className="text-2xl font-bold mb-3 md:mb-0 text-gray-800 border-b-2 border-[#ab0c2f] pb-2 inline-block">
           {collegeData.ManagementCourseName || collegeData.managementHeaderName1 || 'Course Cutoffs'}
         </h2>
-        <div className="flex items-center bg-blue-50 text-blue-700 rounded-full px-3 py-1.5">
+        <div className="flex items-center bg-[#ab0c2f]/10 text-[#ab0c2f] rounded-full px-3 py-1.5">
           <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
@@ -99,8 +99,8 @@ const Cutoff = (props) => {
       
       {isDataAvailable ? (
         <>
-          <div className="bg-gradient-to-r from-white to-blue-50 p-6 rounded-xl shadow-md border border-gray-200 mb-8 relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
+          <div className="bg-gradient-to-r from-white to-[#ab0c2f]/5 p-6 rounded-xl shadow-md border border-gray-200 mb-8 relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-1.5 h-full bg-[#ab0c2f]"></div>
             <h3 className="text-lg font-semibold mb-4 text-gray-800 pl-3">
               Filter Options
             </h3>
@@ -108,14 +108,14 @@ const Cutoff = (props) => {
               {/* Quota Filter */}
               <div className="relative">
                 <label className="flex items-center text-sm font-medium text-gray-700 mb-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1.5 text-blue-600" viewBox="0 0 20 20" fill="currentColor">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1.5 text-[#ab0c2f]" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z" clipRule="evenodd" />
                   </svg>
                   Filter by Quota:
                 </label>
                 <div className="relative">
                   <select
-                    className="block w-full pl-4 pr-10 py-2.5 text-base border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none bg-white"
+                    className="block w-full pl-4 pr-10 py-2.5 text-base border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[#ab0c2f] focus:border-[#ab0c2f] appearance-none bg-white"
                     value={selectedQuota}
                     onChange={handleQuotaChange}
                   >
@@ -137,14 +137,14 @@ const Cutoff = (props) => {
               {/* Course Dropdown */}
               <div className="relative">
                 <label className="flex items-center text-sm font-medium text-gray-700 mb-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1.5 text-blue-600" viewBox="0 0 20 20" fill="currentColor">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1.5 text-[#ab0c2f]" viewBox="0 0 20 20" fill="currentColor">
                     <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z" />
                   </svg>
                   Select Course:
                 </label>
                 <div className="relative">
                   <select
-                    className="block w-full pl-4 pr-10 py-2.5 text-base border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none bg-white"
+                    className="block w-full pl-4 pr-10 py-2.5 text-base border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[#ab0c2f] focus:border-[#ab0c2f] appearance-none bg-white"
                     value={localSelectedCourse}
                     onChange={handleCourseChange}
                   >
@@ -167,11 +167,11 @@ const Cutoff = (props) => {
             {/* Filter chips/tags */}
             <div className="flex flex-wrap items-center gap-2 mt-4">
               {selectedQuota && (
-                <div className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium flex items-center">
+                <div className="bg-[#ab0c2f]/10 text-[#ab0c2f] px-3 py-1 rounded-full text-sm font-medium flex items-center">
                   Quota: {selectedQuota}
                   <button 
                     onClick={() => {setSelectedQuota(''); setCurrentPage(1);}}
-                    className="ml-1.5 focus:outline-none text-blue-600 hover:text-blue-800"
+                    className="ml-1.5 focus:outline-none text-[#ab0c2f] hover:text-[#800920]"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
@@ -180,11 +180,11 @@ const Cutoff = (props) => {
                 </div>
               )}
               {localSelectedCourse && (
-                <div className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium flex items-center">
+                <div className="bg-[#ab0c2f]/10 text-[#ab0c2f] px-3 py-1 rounded-full text-sm font-medium flex items-center">
                   Course: {localSelectedCourse}
                   <button 
                     onClick={() => {setLocalSelectedCourse(''); setCurrentPage(1);}}
-                    className="ml-1.5 focus:outline-none text-indigo-600 hover:text-indigo-800"
+                    className="ml-1.5 focus:outline-none text-[#ab0c2f] hover:text-[#800920]"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
@@ -214,14 +214,14 @@ const Cutoff = (props) => {
           </div>
 
           <div className="overflow-x-auto bg-white rounded-xl shadow-md border border-gray-200 mb-8">
-            <div className="p-4 bg-blue-50 border-b border-gray-200 flex items-center justify-between">
+            <div className="p-4 bg-[#ab0c2f]/5 border-b border-gray-200 flex items-center justify-between">
               <h3 className="text-lg font-bold text-gray-800 flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#ab0c2f]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                 </svg>
                 Cutoff Rankings
               </h3>
-              <div className="text-sm text-blue-700">
+              <div className="text-sm text-[#ab0c2f]">
                 {filteredRows.length} {filteredRows.length === 1 ? 'entry' : 'entries'}
               </div>
             </div>
@@ -229,16 +229,16 @@ const Cutoff = (props) => {
             <table className="min-w-full table-auto">
               <thead>
                 <tr className="bg-gradient-to-r from-gray-50 to-gray-100 border-b border-gray-200">
-                  <th className="px-6 py-3.5 text-left text-xs font-bold text-blue-700 uppercase tracking-wider">Course Name</th>
-                  <th className="px-6 py-3.5 text-left text-xs font-bold text-blue-700 uppercase tracking-wider">Quota</th>
-                  <th className="px-6 py-3.5 text-left text-xs font-bold text-blue-700 uppercase tracking-wider">Cutoff Rank</th>
+                  <th className="px-6 py-3.5 text-left text-xs font-bold text-[#ab0c2f] uppercase tracking-wider">Course Name</th>
+                  <th className="px-6 py-3.5 text-left text-xs font-bold text-[#ab0c2f] uppercase tracking-wider">Quota</th>
+                  <th className="px-6 py-3.5 text-left text-xs font-bold text-[#ab0c2f] uppercase tracking-wider">Cutoff Rank</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
                 {currentRows.length > 0 ? (
                   currentRows.map((row, index) => (
                     <tr key={index} 
-                      className={`${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'} transition-colors duration-150 hover:bg-blue-50 cursor-default`}
+                      className={`${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'} transition-colors duration-150 hover:bg-[#ab0c2f]/5 cursor-default`}
                     >
                       <td className="px-6 py-4 text-sm font-medium text-gray-800">{row.courseName}</td>
                       <td className="px-6 py-4 text-sm">
@@ -248,28 +248,28 @@ const Cutoff = (props) => {
                       </td>
                       <td className="px-6 py-4 text-sm">
                         <div className="flex items-center">
-                          <span className="px-3 py-1 inline-flex text-sm leading-5 font-semibold rounded-lg bg-blue-100 text-blue-800">
+                          <span className="px-3 py-1 inline-flex text-sm leading-5 font-semibold rounded-lg bg-[#ab0c2f]/10 text-[#ab0c2f]">
                             {row.closingRank}
                           </span>
                           
                           {/* Visual indicator of rank range */}
                           <div className="ml-3 flex items-center">
                             {parseInt(row.closingRank) < 1000 ? (
-                              <span className="text-green-600 flex items-center text-xs font-medium">
+                              <span className="text-[#ab0c2f] flex items-center text-xs font-medium">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-0.5" viewBox="0 0 20 20" fill="currentColor">
                                   <path fillRule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clipRule="evenodd" />
                                 </svg>
                                 Top Rank
                               </span>
                             ) : parseInt(row.closingRank) < 10000 ? (
-                              <span className="text-yellow-600 flex items-center text-xs font-medium">
+                              <span className="text-[#ab0c2f]/80 flex items-center text-xs font-medium">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-0.5" viewBox="0 0 20 20" fill="currentColor">
                                   <path fillRule="evenodd" d="M10 3a1 1 0 01.707.293l3 3a1 1 0 01-1.414 1.414L10 5.414 7.707 7.707a1 1 0 01-1.414-1.414l3-3A1 1 0 0110 3zm-3.707 9.293a1 1 0 011.414 0L10 14.586l2.293-2.293a1 1 0 011.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" />
                                 </svg>
                                 Mid Rank
                               </span>
                             ) : (
-                              <span className="text-gray-500 flex items-center text-xs font-medium">
+                              <span className="text-[#ab0c2f]/60 flex items-center text-xs font-medium">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-0.5" viewBox="0 0 20 20" fill="currentColor">
                                   <path fillRule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clipRule="evenodd" />
                                 </svg>
@@ -315,7 +315,7 @@ const Cutoff = (props) => {
                     className={`p-2 rounded-md ${
                       currentPage === 1
                         ? "text-gray-400 cursor-not-allowed"
-                        : "text-blue-600 hover:bg-blue-50"
+                        : "text-[#ab0c2f] hover:bg-[#ab0c2f]/5"
                     }`}
                     disabled={currentPage === 1}
                     onClick={() => handlePageChange(1)}
@@ -331,7 +331,7 @@ const Cutoff = (props) => {
                     className={`flex items-center px-3 py-2 rounded-lg ${
                       currentPage === 1
                         ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                        : "bg-blue-50 text-blue-700 hover:bg-blue-100"
+                        : "bg-[#ab0c2f]/5 text-[#ab0c2f] hover:bg-[#ab0c2f]/10"
                     }`}
                     disabled={currentPage === 1}
                     onClick={() => handlePageChange(currentPage - 1)}
@@ -343,9 +343,9 @@ const Cutoff = (props) => {
                   </button>
                   
                   {/* Page Number Display */}
-                  <div className="px-4 py-2 rounded-lg bg-blue-100 text-blue-800 font-bold flex items-center">
+                  <div className="px-4 py-2 rounded-lg bg-[#ab0c2f]/10 text-[#ab0c2f] font-bold flex items-center">
                     <span>{currentPage}</span>
-                    <span className="mx-2 text-blue-400">/</span>
+                    <span className="mx-2 text-[#ab0c2f]/50">/</span>
                     <span>{totalPages}</span>
                   </div>
                   
@@ -354,7 +354,7 @@ const Cutoff = (props) => {
                     className={`flex items-center px-3 py-2 rounded-lg ${
                       currentPage === totalPages
                         ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                        : "bg-blue-50 text-blue-700 hover:bg-blue-100"
+                        : "bg-[#ab0c2f]/5 text-[#ab0c2f] hover:bg-[#ab0c2f]/10"
                     }`}
                     disabled={currentPage === totalPages}
                     onClick={() => handlePageChange(currentPage + 1)}
@@ -370,7 +370,7 @@ const Cutoff = (props) => {
                     className={`p-2 rounded-md ${
                       currentPage === totalPages
                         ? "text-gray-400 cursor-not-allowed"
-                        : "text-blue-600 hover:bg-blue-50"
+                        : "text-[#ab0c2f] hover:bg-[#ab0c2f]/5"
                     }`}
                     disabled={currentPage === totalPages}
                     onClick={() => handlePageChange(totalPages)}
