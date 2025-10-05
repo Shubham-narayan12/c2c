@@ -1,0 +1,14 @@
+/* SignupPage.css me */
+.phone-search-wrapper {
+  position: relative;
+}
+.phone-search-wrapper input {
+  padding-left: 2rem; /* space for FaSearch icon */
+}
+
+select {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
