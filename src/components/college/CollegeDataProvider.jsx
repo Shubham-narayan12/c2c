@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { getCollege } from '../../api/collegeService';
 import CollegeDataContext from './CollegeDataContext';
+import { extractCourseCategories } from '../../utils/courseCategoryHelper';
 
 const CollegeDataProvider = ({ children, slug }) => {
   const [collegeData, setCollegeData] = useState(null);
@@ -289,9 +290,16 @@ const CollegeDataProvider = ({ children, slug }) => {
           managementheadernameCutoff1: backend_data.managementheadernameCutoff1
         };
         
+        // Extract course categories
+        const courseCategories = extractCourseCategories(mappedData);
+        
+        // Add course categories to mapped data
+        mappedData.courseCategories = courseCategories;
+        
         // Set the mapped data to state
         setCollegeData(mappedData);
         console.log("College data mapped successfully:", mappedData.CollegeName);
+        console.log("Course categories extracted:", courseCategories);
       } catch (err) {
         setError(err.message);
         console.error("Error fetching college data:", err);

@@ -8,11 +8,16 @@ const SeatIntakeTable = (props) => {
   const CollegeName = collegeData.CollegeName || collegeData.name;
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedQuota, setSelectedQuota] = useState("");
-  const [selectedCourse, setSelectedCourse] = useState("");
+  const [localSelectedCourse, setLocalSelectedCourse] = useState("");
+  // Use the selected category from parent if available, otherwise use local state
+  const selectedCategory = props.selectedCategory || localSelectedCourse;
+  // For backward compatibility
+  const selectedCourse = localSelectedCourse;
   const [processedCourses, setProcessedCourses] = useState([]);
   const itemsPerPage = 5;
   
   // Process the courses data to ensure consistent format
+  // and filter by selected category if applicable
   useEffect(() => {
     // If courses is undefined or null, use an empty array
     if (!courses) {
@@ -21,24 +26,32 @@ const SeatIntakeTable = (props) => {
     }
     
     // If courses is an array of strings (like in managementColleges.json), convert to required format
+    let formattedCourses = [];
+    
     if (courses.length > 0 && typeof courses[0] === 'string') {
-      const formattedCourses = courses.map(courseName => ({
+      formattedCourses = courses.map(courseName => ({
         name: courseName,
+        category: courseName.split(' ')[0], // Simple category extraction as a placeholder
         quotas: [
           { quotaType: 'General', seats: Math.floor(Math.random() * 100) + 50 },
           { quotaType: 'SC/ST', seats: Math.floor(Math.random() * 30) + 10 },
           { quotaType: 'OBC', seats: Math.floor(Math.random() * 50) + 20 }
         ]
       }));
-      setProcessedCourses(formattedCourses);
     } else if (courses.length > 0 && courses[0].quotas) {
       // If courses already has the correct format
-      setProcessedCourses(courses);
-    } else {
-      // Fallback for any other scenario
-      setProcessedCourses([]);
+      formattedCourses = [...courses];
     }
-  }, [courses]);
+    
+    // Filter by category if one is selected
+    if (selectedCategory && formattedCourses.length > 0) {
+      formattedCourses = formattedCourses.filter(course => 
+        course.category === selectedCategory || !course.category
+      );
+    }
+    
+    setProcessedCourses(formattedCourses);
+  }, [courses, selectedCategory]);
   
   // Use the processed courses data instead of the raw courses prop
   const allQuotas =
@@ -85,7 +98,7 @@ const SeatIntakeTable = (props) => {
   };
 
   const handleCourseChange = (event) => {
-    setSelectedCourse(event.target.value);
+    setLocalSelectedCourse(event.target.value);
     setCurrentPage(1);
   };
 
@@ -224,6 +237,7 @@ const SeatIntakeTable = (props) => {
 
 SeatIntakeTable.propTypes = {
   collegeData: PropTypes.object,
+  selectedCategory: PropTypes.string,
   // Direct props for backward compatibility
   courses: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.string),

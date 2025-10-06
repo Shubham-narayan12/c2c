@@ -1,6 +1,7 @@
 import React, { useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import PhoneInput from "react-phone-input-2";
+import CustomPhoneInput from "../components/CustomPhoneInput";
 import "react-phone-input-2/lib/style.css";
 import { toast } from "react-toastify";
 import { Eye, EyeOff } from "lucide-react";
@@ -11,8 +12,6 @@ import {
   checkEmail,
 } from "../api/auth";
 import "react-phone-input-2/lib/style.css";
-import { FaSearch } from "react-icons/fa";
-import "../SingupPage.css";
 
 const SignupPage = () => {
   const [formData, setFormData] = useState({
@@ -53,7 +52,6 @@ const SignupPage = () => {
       />
     </svg>
   );
-
   // Handle input changes
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -206,6 +204,7 @@ const SignupPage = () => {
       return false;
     }
     try {
+      console.log(otpToken);
       await verifyEmailOtp({
         otp: formData.otp,
         token: otpToken, // ✅ stateless OTP ke liye zaruri
@@ -308,7 +307,7 @@ const SignupPage = () => {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                   className="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary max-w-full text-sm sm:text-base"
+                    className="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary max-w-full text-sm sm:text-base"
                   />
                 </div>
 
@@ -332,37 +331,11 @@ const SignupPage = () => {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="phone"
-                    className="block text-sm font-medium text-gray-700"
-                  >
-                    Phone Number
-                  </label>
-
-                  <PhoneInput
-                    country={"in"}
+                  <CustomPhoneInput
                     value={formData.phone}
-                    onChange={handlePhoneChange}
-                    inputProps={{
-                      name: "phone",
-                      required: true,
-                    }}
-                    inputStyle={{
-                      width: "100%",
-                      paddingLeft: "50px",
-                      height: "40px",
-                      borderRadius: "0.375rem",
-                      border: "1px solid #D1D5DB",
-                    }}
-                    buttonStyle={{ border: "none" }}
-                    enableSearch={true}
-                    searchPlaceholder="Search country..."
-                    preferredCountries={["in", "us"]}
+                    onChange={(val) => setFormData({ ...formData, phone: val })}
+                    error={errors.phone}
                   />
-
-                  {errors.phone && (
-                    <p className="mt-1 text-xs text-red-500">{errors.phone}</p>
-                  )}
                 </div>
 
                 <div className="w-full max-w-full overflow-hidden">

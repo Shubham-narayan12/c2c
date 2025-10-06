@@ -189,6 +189,7 @@ const Placement = (props) => {
 Placement.propTypes = {
   // College data can be passed directly or via collegeData prop
   collegeData: PropTypes.object,
+  selectedCategory: PropTypes.string,
   
   // Direct props (PascalCase format)
   CollegeName: PropTypes.string,
